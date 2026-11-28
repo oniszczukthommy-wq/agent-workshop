@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🧭 Agent Blueprint
+# 🧭 Agent 工坊
 
 **一句话点子 → 可确认的 PRD 与架构方案 → 你的 AI 写出能跑的骨架 → 引擎对照 PRD 验收 → 按新需求持续迭代**
 
@@ -91,7 +91,7 @@ flowchart LR
 用方式一或方式三推导完方案后，把下面这段话交给你的 AI 编程工具，让它写骨架：
 
 ```text
-引擎目录：/你的路径/agent-blueprint
+引擎目录：/你的路径/agent-workshop
 先读这个目录里的《使用引导.md》，按「产品循环」工作。
 产品 酒馆搭子 的方案已经在 out/酒馆搭子/方案.md，请按方案把代码骨架写进 out/酒馆搭子/skeleton/。
 ```
@@ -113,7 +113,7 @@ flowchart LR
 把下面任意一段交给 Codex、Claude Code、Kimi Code、pi 这类能读写本地文件、能运行命令的 AI，替换路径和内容：
 
 ```text
-引擎目录：/你的路径/agent-blueprint
+引擎目录：/你的路径/agent-workshop
 先读这个目录里的《使用引导.md》，按「产品循环」工作。
 产品名：酒馆搭子
 我的点子是：……
@@ -121,13 +121,13 @@ flowchart LR
 ```
 
 ```text
-引擎目录：/你的路径/agent-blueprint
+引擎目录：/你的路径/agent-workshop
 产品 酒馆搭子，新需求：……
 请按产品循环升版 PRD、重推方案，再增量更新骨架。
 ```
 
 ```text
-引擎目录：/你的路径/agent-blueprint
+引擎目录：/你的路径/agent-workshop
 先读《使用引导.md》。请检查这个项目缺什么、先补什么：/你的路径/目标项目
 先检查，不修改项目代码。
 ```
@@ -273,7 +273,7 @@ OPENAI_BASE_URL=https://你的中转地址/v1      # 用 OpenAI 官方接口时�
 .venv/bin/python -m blueprint eval            # 离线题库回归
 .venv/bin/python -m blueprint eval --real     # 真实模型特征一致率
 .venv/bin/python tools/refresh_examples.py    # 改提示词后重新生成示例
-.venv/bin/python tools/package_student.py     # 生成 dist/agent-blueprint-student.zip
+.venv/bin/python tools/package_student.py     # 生成 dist/agent-workshop-student.zip
 ```
 
 改规则、换模型、调提示词前先看 [维护手册](docs/维护手册.md)，题库口径见 [evals/README.md](evals/README.md)，提交 PR 前看 [贡献指南](CONTRIBUTING.md)。
