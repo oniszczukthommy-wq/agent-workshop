@@ -125,10 +125,10 @@ def test_numbers_missing_from_input_are_flagged():
 
 
 def test_must_have_component_without_trace_only_warns():
-    decisions = [{"id": "s09", "name": "记忆系统", "decision": "必选"}]
+    decisions = [{"id": "memory", "name": "记忆系统", "decision": "必选"}]
     design = {**DESIGN, "context_memory_strategy": "会话内保留完整消息。"}
     errors, warnings = check_design(ELEMENTS, design, {}, decisions)
-    assert errors == [] and any("s09" in w for w in warnings)
+    assert errors == [] and any("memory" in w for w in warnings)
 
 
 # ---------------------------------------------------------------------------
@@ -136,11 +136,11 @@ def test_must_have_component_without_trace_only_warns():
 # ---------------------------------------------------------------------------
 
 def test_plan_uses_agent_design(tmp_path):
-    runner = ScriptRunner([reply(use("component_card", {"id": "s03"}, "k1")), self_check(), submit()])
+    runner = ScriptRunner([reply(use("component_card", {"id": "permission"}, "k1")), self_check(), submit()])
     plan, doc = run_plan(IDEA, runner, tmp_path, log=quiet)
     assert plan.design_mode == "agent" and plan.design == DESIGN and plan.elements == ELEMENTS
     card = runner.seen[1][-1]["content"][0]["content"]
-    assert card.startswith("s03 权限系统")
+    assert card.startswith("permission 权限系统")
     report = runner.seen[2][-1]["content"][0]["content"]
     assert "没有发现问题" in report or "建议看看" in report
     assert "由 agent 完成" in doc.read_text(encoding="utf-8")

@@ -184,7 +184,7 @@ def _workspace_files(ws: Path) -> list[tuple[Path, str]]:
 
 
 # 参考实现之间的运行时依赖（code.py 里按路径加载别的组件）。tests/test_handoff.py 扫描源码守护这张表不漏。
-REFERENCE_DEPS = {"s15": ("s09",), "s16": ("s15",)}
+REFERENCE_DEPS = {"integrated_harness": ("memory",), "workflow_runtime": ("integrated_harness",)}
 
 
 def reference_components(plan: dict) -> list[str]:
@@ -220,7 +220,7 @@ REFERENCE_README = """# 参考组件
 来自 Agent 工坊（MIT 许可，见 LICENSE），只包含这个产品第一版必选的组件。
 
 - 每个目录的 README.md 讲这个机制解决什么问题、生产级要注意什么；code.py 是可运行的最小实现。
-- 个别组件的参考实现会用到别的组件（比如 s15 会加载 s09），这些也一并放进来了，不代表第一版要做。
+- 个别组件的参考实现会用到别的组件（比如 integrated_harness 会加载 memory），这些也一并放进来了，不代表第一版要做。
 - 运行方式：在本目录（参考组件/）下执行 `python sNN_xxx/code.py`。需要 `pip install anthropic python-dotenv`，
   并在环境变量或 .env 里配置 ANTHROPIC_API_KEY（用 DeepSeek 等兼容服务时再配 ANTHROPIC_BASE_URL 和 MODEL_ID）。
 - 它们是教学用的参考实现，按产品需要改写，不要整份照抄进产品代码。

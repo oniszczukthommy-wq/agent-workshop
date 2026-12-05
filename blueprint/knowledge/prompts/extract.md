@@ -12,7 +12,7 @@
 {features}
 
 每个特征输出 {{"value": "yes" | "no" | "later" | "unknown", "evidence": 一句话依据}}。
-features 的键必须是上面列出的 feature_id（如 destructive_ops），**不要用组件编号（如 s03）作键**，14 个特征一个都不能少。
+features 的键必须是上面列出的 feature_id（如 destructive_ops），**不要用组件编号（如 permission）作键**，14 个特征一个都不能少。
 - yes：输入明确需要，或产品闭环里必然包含（例如触碰用户照片、身份、支付等隐私/敏感数据，destructive_ops 就是 yes）
 - later：输入里有「未来 / 二期 / 以后再做」这类原文依据，第一版可以不做；没有原文依据不要写 later
 - no：输入已经把产品闭环说清楚，而这个特征不在闭环里、也与产品形态明显无关

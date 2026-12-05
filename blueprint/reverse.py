@@ -146,16 +146,16 @@ def _elements_missing(intent: dict, inventory: Inventory, findings: dict | None 
             return findings.get(cid, {}).get("strength", "none")
         return inventory.components[cid].strength
 
-    if strength("s02") == "none":
+    if strength("tool_use") == "none":
         missing.append("工具：没有扫描到任何工具定义（input_schema / tools=[...]）")
-    if strength("s07") == "none" and not any("知识" in u or "knowledge" in u.lower()
+    if strength("skill_loading") == "none" and not any("知识" in u or "knowledge" in u.lower()
                                                    for u in intent.get("unknowns", [])):
         missing.append("知识：没有扫描到知识库、技能或检索的痕迹，领域知识从哪来不明")
     if inventory.acceptance.get("observable", {}).get("status") == "fail":
         missing.append("观察：没有日志、指标或轨迹记录，无法确认动作产生了预期效果")
     if not inventory.llm_sdks:
         missing.append("行动：没有扫描到任何模型 SDK 调用，这个项目可能还不是 Agent")
-    if strength("s03") == "none":
+    if strength("permission") == "none":
         missing.append("权限：没有权限检查、路径安全或审批的痕迹，默认全开")
     return missing
 

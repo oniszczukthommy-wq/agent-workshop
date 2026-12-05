@@ -41,7 +41,7 @@ def test_package_layout_and_guide(ws):
     guide = files[top + "交接说明.md"].decode()
     for heading in ("## 第一版要做的组件", "### 需要找提出想法的人确认", "### 技术待定项", "## 怎么开始"):
         assert heading in guide
-    assert "s03 权限系统" in guide and "`参考组件/s03_permission/`" in guide
+    assert "permission 权限系统" in guide and "`参考组件/components/permission/`" in guide
     assert files[top + "给AI编程工具的提示词.md"].decode() == AI_PROMPT
     assert "6 到 8 岁" in files[top + "PRD.md"].decode()
     assert not any("/stages/" in n for n in files)                 # 中间产物不进包
@@ -124,7 +124,7 @@ def test_reference_dependencies_are_declared():
         for folder in re.findall(r'parents\[1\]\s*/\s*"(s\d\d_[a-z_]+)"', py.read_text(encoding="utf-8")):
             found.setdefault(owner, set()).add(folder_to_id[folder])
     assert {k: set(v) for k, v in REFERENCE_DEPS.items()} == found
-    assert reference_components({"components": [{"id": "s16", "decision": "必选"}]}) == ["s09", "s15", "s16"]
+    assert reference_components({"components": [{"id": "workflow_runtime", "decision": "必选"}]}) == ["memory", "integrated_harness", "workflow_runtime"]
 
 
 def test_every_packaged_reference_imports_on_its_own(tmp_path):

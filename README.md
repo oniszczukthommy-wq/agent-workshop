@@ -88,11 +88,11 @@ agent 需要模型支持工具调用。模型不支持、调用出错或费用�
 
 <table>
 <tr><th align="left" width="20%"><img src="docs/images/spacer.png" width="2000" height="1" align="left" alt="">组件</th><th align="left" width="14%">选否</th><th align="left" width="66%">引擎给出的理由</th></tr>
-<tr><td>s03 权限系统</td><td>✅ 必选</td><td>照片涉及隐私，默认不保存，属于敏感数据操作</td></tr>
-<tr><td>s04 钩子系统</td><td>✅ 必选</td><td>生成内容必须过适龄审核，天然需要审核与拦截环节</td></tr>
-<tr><td>s09 记忆系统</td><td>⏸ 二期</td><td>未来希望记住孩子的年龄和偏好玩具做个性化</td></tr>
-<tr><td>s12 定时调度</td><td>❌ 放弃</td><td>由家长拍照触发，输入未提任何定时自动触发</td></tr>
-<tr><td>s13 Agent 团队</td><td>❌ 放弃</td><td>单人单次单脚本的产品形态，不涉及并行与隔离工作区</td></tr>
+<tr><td>permission 权限系统</td><td>✅ 必选</td><td>照片涉及隐私，默认不保存，属于敏感数据操作</td></tr>
+<tr><td>hooks 钩子系统</td><td>✅ 必选</td><td>生成内容必须过适龄审核，天然需要审核与拦截环节</td></tr>
+<tr><td>memory 记忆系统</td><td>⏸ 二期</td><td>未来希望记住孩子的年龄和偏好玩具做个性化</td></tr>
+<tr><td>cron_scheduler 定时调度</td><td>❌ 放弃</td><td>由家长拍照触发，输入未提任何定时自动触发</td></tr>
+<tr><td>agent_teams Agent 团队</td><td>❌ 放弃</td><td>单人单次单脚本的产品形态，不涉及并行与隔离工作区</td></tr>
 </table>
 
 它同时会列出你还没想清楚的问题，例如「目标孩子的年龄段是多少」「交互形态是小程序、App 还是网页」，答不上来的就是风险点。
@@ -344,12 +344,12 @@ agent 需要模型支持工具调用。DeepSeek 实测支持（Anthropic 格式�
 
 <table>
 <tr><th align="left" width="10%"><img src="docs/images/spacer.png" width="2000" height="1" align="left" alt="">域</th><th align="left" width="50%">组件</th><th align="left" width="40%">什么时候需要</th></tr>
-<tr><td>行动</td><td><a href="s01_agent_loop/">s01 Agent Loop</a> · <a href="s02_tool_use/">s02 工具系统</a> · <a href="s14_mcp_plugin/">s14 MCP 插件</a></td><td>一切基础；需要接入外部工具生态时加 s14</td></tr>
-<tr><td>约束</td><td><a href="s03_permission/">s03 权限系统</a> · <a href="s04_hooks/">s04 钩子系统</a></td><td>涉及删除、支付、隐私等敏感操作；需要审计、拦截、埋点</td></tr>
-<tr><td>认知</td><td><a href="s05_todo_write/">s05 任务规划</a> · <a href="s07_skill_loading/">s07 技能加载</a> · <a href="s09_memory/">s09 记忆系统</a> · <a href="s17_goal_loop/">s17 目标闭环</a></td><td>需要跟踪进度；知识库庞大；跨会话记偏好；自动判断何时算完成</td></tr>
-<tr><td>上下文</td><td><a href="s06_subagent/">s06 子 Agent</a> · <a href="s08_context_compact/">s08 上下文压缩</a></td><td>子任务会撑爆上下文或可并行；长会话、日志量大</td></tr>
-<tr><td>协作</td><td><a href="s10_task_system/">s10 任务系统</a> · <a href="s11_background_tasks/">s11 后台任务</a> · <a href="s12_cron_scheduler/">s12 定时调度</a> · <a href="s13_agent_teams/">s13 Agent 团队</a></td><td>目标要持久化续跑；慢操作不能阻塞；定时触发；多任务并行且隔离</td></tr>
-<tr><td>编排</td><td><a href="s15_integrated_harness/">s15 集成 Harness</a> · <a href="s16_workflow_runtime/">s16 工作流运行时</a></td><td>选了 3 个以上可选组件需要归一；流程固定可以写死</td></tr>
+<tr><td>行动</td><td><a href="components/agent_loop/">agent_loop Agent Loop</a> · <a href="components/tool_use/">tool_use 工具系统</a> · <a href="components/mcp_plugin/">mcp_plugin MCP 插件</a></td><td>一切基础；需要接入外部工具生态时加 mcp_plugin</td></tr>
+<tr><td>约束</td><td><a href="components/permission/">permission 权限系统</a> · <a href="components/hooks/">hooks 钩子系统</a></td><td>涉及删除、支付、隐私等敏感操作；需要审计、拦截、埋点</td></tr>
+<tr><td>认知</td><td><a href="components/task_planning/">task_planning 任务规划</a> · <a href="components/skill_loading/">skill_loading 技能加载</a> · <a href="components/memory/">memory 记忆系统</a> · <a href="components/goal_loop/">goal_loop 目标闭环</a></td><td>需要跟踪进度；知识库庞大；跨会话记偏好；自动判断何时算完成</td></tr>
+<tr><td>上下文</td><td><a href="components/subagent/">subagent 子 Agent</a> · <a href="components/context_compact/">context_compact 上下文压缩</a></td><td>子任务会撑爆上下文或可并行；长会话、日志量大</td></tr>
+<tr><td>协作</td><td><a href="components/task_system/">task_system 任务系统</a> · <a href="components/background_tasks/">background_tasks 后台任务</a> · <a href="components/cron_scheduler/">cron_scheduler 定时调度</a> · <a href="components/agent_teams/">agent_teams Agent 团队</a></td><td>目标要持久化续跑；慢操作不能阻塞；定时触发；多任务并行且隔离</td></tr>
+<tr><td>编排</td><td><a href="components/integrated_harness/">integrated_harness 集成 Harness</a> · <a href="components/workflow_runtime/">workflow_runtime 工作流运行时</a></td><td>选了 3 个以上可选组件需要归一；流程固定可以写死</td></tr>
 </table>
 
 完整的推导方法和选型表见 [BLUEPRINT.md](BLUEPRINT.md)。
@@ -386,7 +386,7 @@ macOS 14 及更早的版本更简单：按住 Control 键点启动文件（或 `
 不支持工具调用的模型会自动退回固定流程，照样能出方案和报告，只是少了 agent 的自检和核实，试玩里的规矩也只能靠提示词约束。支持工具调用的便宜模型反而更该用 agent：试玩里「禁止」「要确认」由代码保证，不靠模型听不听话。用 `tools/probe_tools.py` 可以先测一下。
 
 **Windows 能用吗？**
-引擎本身是纯 Python，但只在 macOS 和 Linux 上测试过。Windows 建议用 WSL 或方式二。桌面版和两个双击启动文件只支持 macOS。s13、s15、s16 的参考实现依赖 `fcntl`，只能在 macOS 和 Linux 上运行。
+引擎本身是纯 Python，但只在 macOS 和 Linux 上测试过。Windows 建议用 WSL 或方式二。桌面版和两个双击启动文件只支持 macOS。agent_teams、integrated_harness、workflow_runtime 的参考实现依赖 `fcntl`，只能在 macOS 和 Linux 上运行。
 
 ---
 
@@ -398,10 +398,10 @@ macOS 14 及更早的版本更简单：按住 Control 键点启动文件（或 `
 <tr><td><a href="BLUEPRINT.md">BLUEPRINT.md</a></td><td>五步推导、五要素、七层架构与组件选型表</td></tr>
 <tr><td><a href="blueprint/">blueprint/</a></td><td>引擎：需求拆解、规则选型、方案渲染、源码扫描、产品工作区；<code>agent.py</code> 是 agent 循环，<code>intake_agent.py</code>、<code>plan_agent.py</code>、<code>audit_agent.py</code> 分别是追问、方案推导、检查用的 agent；<code>web/</code> 是浏览器界面的服务端（<code>conversations.py</code> 存界面里的对话，网页版和桌面版共用），<code>chat.py</code> 是界面里的几段对话，<code>playground.py</code> 是「试玩」</td></tr>
 <tr><td><a href="https://github.com/oniszczukthommy-wq/agent-workshop/tree/main/web">web/</a></td><td>浏览器界面源码（React + assistant-ui），构建产物提交在 <code>blueprint/web/static/</code></td></tr>
-<tr><td><code>s01</code>–<code>s17</code></td><td>17 个组件的说明、参考实现与图示</td></tr>
+<tr><td><code>agent_loop</code>–<code>goal_loop</code></td><td>17 个组件的说明、参考实现与图示</td></tr>
 <tr><td><a href="common/">common/</a></td><td>组件参考实现共用的启动层</td></tr>
 <tr><td><a href="https://github.com/oniszczukthommy-wq/agent-workshop/tree/main/desktop">desktop/</a></td><td>桌面版（macOS 原生界面，Go + Lobe MyGo）：拉起同一个引擎，走网页版的接口，和网页版共用 <code>out/</code>；打好的应用随网页版安装包发布</td></tr>
-<tr><td><a href="scaffold/">scaffold/</a> · <a href="skills/">skills/</a></td><td>项目模板；s07 技能加载用的示例技能</td></tr>
+<tr><td><a href="scaffold/">scaffold/</a> · <a href="skills/">skills/</a></td><td>项目模板；skill_loading 技能加载用的示例技能</td></tr>
 <tr><td><a href="plugins/agent-workshop/">plugins/agent-workshop/</a> · <a href=".claude-plugin/">.claude-plugin/</a></td><td>AI 技能版：agent-prd（点子 → PRD 与技术方案，任何 AI 工具可用）、agent-builder（按方案开发），以 Claude Code 插件形式发布；<code>.claude-plugin/</code> 是插件市场清单</td></tr>
 <tr><td><a href="docs/">docs/</a></td><td>入门指南、真实输出示例、维护手册</td></tr>
 <tr><td><a href="evals/">evals/</a> · <a href="tests/">tests/</a></td><td>特征判断题库、反向检查题库（含两道关键词陷阱题）与回归测试</td></tr>

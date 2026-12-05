@@ -46,10 +46,10 @@ def test_mock_never_selects_components_the_answer_key_drops(case: Path):
 
 @pytest.mark.parametrize("case", CASES, ids=[c.name for c in CASES])
 def test_mock_keeps_the_clear_must_haves(case: Path):
-    """强信号明确的必选项（s03 权限、s07 知识）mock 也应该能选上，证明不是一刀切全判待确认。"""
+    """强信号明确的必选项（permission 权限、skill_loading 知识）mock 也应该能选上，证明不是一刀切全判待确认。"""
     expected = json.loads((case / "expected.json").read_text(encoding="utf-8"))["components"]
     got = _decisions((case / "input.md").read_text(encoding="utf-8"))
-    for cid in ("s03", "s07"):
+    for cid in ("permission", "skill_loading"):
         if expected.get(cid) == "必选":
             assert got[cid] == "必选", f"{case.name}: {cid} 应为必选，mock 判 {got[cid]}"
 

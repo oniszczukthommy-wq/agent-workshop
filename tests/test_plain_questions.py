@@ -7,10 +7,10 @@ from blueprint.plain import FEATURE_PLAIN, PLAIN_STAGE, plain_questions, rewrite
 
 PLAN = {
     "unknowns": ["目标孩子的年龄段是多少？", "交互形态是小程序、App 还是网页？"],
-    "design": {"open_questions": ["组件 s03 特征标为 destructive_ops，建议同步修正标签"]},
+    "design": {"open_questions": ["组件 permission 特征标为 destructive_ops，建议同步修正标签"]},
     "components": [
-        {"id": "s01", "name": "Agent Loop", "decision": "必选", "feature": ""},
-        {"id": "s12", "name": "定时调度", "decision": "待确认", "feature": "scheduled"},
+        {"id": "agent_loop", "name": "Agent Loop", "decision": "必选", "feature": ""},
+        {"id": "cron_scheduler", "name": "定时调度", "decision": "待确认", "feature": "scheduled"},
     ],
 }
 
@@ -28,8 +28,8 @@ def test_without_rewrites_falls_back_to_original_and_plain_component_questions(t
     assert [q["text"] for q in users[:3]] == PLAN["unknowns"] + PLAN["design"]["open_questions"]
     assert devs == []
     comp = users[-1]
-    assert comp["text"].startswith(FEATURE_PLAIN["scheduled"]) and comp["text"].endswith("（关系到组件 s12 定时调度）")
-    assert comp["original"].startswith("【组件 s12 定时调度】") and comp["component"] == "s12"
+    assert comp["text"].startswith(FEATURE_PLAIN["scheduled"]) and comp["text"].endswith("（关系到组件 cron_scheduler 定时调度）")
+    assert comp["original"].startswith("【组件 cron_scheduler 定时调度】") and comp["component"] == "cron_scheduler"
 
 
 def test_mock_rewrite_routes_technical_notes_to_developers(tmp_path):
@@ -116,7 +116,7 @@ def test_bad_duplicate_pointers_are_ignored(tmp_path):
 def test_key_questions_come_first_and_keep_order_within_a_level(tmp_path):
     qs = ["细节甲？", "关键乙？", "普通丙？", "关键丁？"]
     plan = {"unknowns": qs, "design": {}, "components": [
-        {"id": "s12", "name": "定时调度", "decision": "待确认", "feature": "scheduled"}]}
+        {"id": "cron_scheduler", "name": "定时调度", "decision": "待确认", "feature": "scheduled"}]}
     _write(tmp_path, qs, [
         {"index": 0, "plain": "甲", "audience": "user", "priority": 3},
         {"index": 1, "plain": "乙", "audience": "user", "priority": 1},

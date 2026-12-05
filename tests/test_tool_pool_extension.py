@@ -1,4 +1,4 @@
-"""s15 的显式扩展点：注册的扩展在 assemble_tool_pool 末尾执行，s16 通过它加装 Workflow 而不替换函数。"""
+"""integrated_harness 的显式扩展点：注册的扩展在 assemble_tool_pool 末尾执行，workflow_runtime 通过它加装 Workflow 而不替换函数。"""
 import importlib.util
 import os
 import sys
@@ -24,7 +24,7 @@ def _load(name: str, path: Path):
 
 
 def test_register_tool_extension_runs_at_the_end_and_is_idempotent():
-    host = _load("s15_ext_test", ROOT / "s15_integrated_harness" / "code.py")
+    host = _load("integrated_harness_ext_test", ROOT / "components/integrated_harness" / "code.py")
     seen = []
 
     def extend(tools, handlers):
@@ -43,7 +43,7 @@ def test_register_tool_extension_runs_at_the_end_and_is_idempotent():
 
 
 def test_s16_installs_workflow_through_the_registry_not_by_monkeypatching():
-    workflow = _load("s16_ext_test", ROOT / "s16_workflow_runtime" / "code.py")
+    workflow = _load("workflow_runtime_ext_test", ROOT / "components/workflow_runtime" / "code.py")
     host = workflow.load_integrated_host()
     workflow.install_workflow_tool(host)
     assert workflow.add_workflow_tool in host.TOOL_POOL_EXTENSIONS

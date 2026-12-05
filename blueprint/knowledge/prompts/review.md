@@ -22,7 +22,7 @@
 {{
   "ok": true 或 false,
   "score": 0 到 100 的整数,
-  "issues": [{{"section": "所在章节", "problem": "问题描述", "severity": "high|medium|low"}}],
+  "issues": [{{"section": "所在组件", "problem": "问题描述", "severity": "high|medium|low"}}],
   "summary": "两三句话的总体评价"
 }}
 severity 为 high 的问题存在时 ok 必须为 false。

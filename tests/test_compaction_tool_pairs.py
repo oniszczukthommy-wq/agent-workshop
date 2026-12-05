@@ -9,8 +9,8 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 MODULES = {
-    "s08": REPO_ROOT / "s08_context_compact" / "code.py",
-    "s15": REPO_ROOT / "s15_integrated_harness" / "code.py",
+    "context_compact": REPO_ROOT / "components/context_compact" / "code.py",
+    "integrated_harness": REPO_ROOT / "components/integrated_harness" / "code.py",
 }
 
 
@@ -329,7 +329,7 @@ class CompactionToolPairTests(unittest.TestCase):
 
     def test_s15_has_tool_use_still_accepts_content_blocks(self):
         with tempfile.TemporaryDirectory() as tmp:
-            module = load_module("s15_has_tool_use_under_test", MODULES["s15"], Path(tmp))
+            module = load_module("integrated_harness_has_tool_use_under_test", MODULES["integrated_harness"], Path(tmp))
             self.assertTrue(module.has_tool_use([types.SimpleNamespace(type="tool_use")]))
             self.assertFalse(module.has_tool_use([types.SimpleNamespace(type="text")]))
 

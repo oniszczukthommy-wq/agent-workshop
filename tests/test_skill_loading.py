@@ -8,8 +8,8 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-COMPONENT = ROOT / "s07_skill_loading" / "code.py"
-INTEGRATED_COMPONENT = ROOT / "s15_integrated_harness" / "code.py"
+COMPONENT = ROOT / "components/skill_loading" / "code.py"
+INTEGRATED_COMPONENT = ROOT / "components/integrated_harness" / "code.py"
 SKILL_COMPONENTS = (COMPONENT, INTEGRATED_COMPONENT)
 
 

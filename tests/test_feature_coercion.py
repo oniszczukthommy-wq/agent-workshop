@@ -10,16 +10,16 @@ FACTS = {k: {"value": "x", "status": "明确", "source": ""} for k in
 
 
 def test_component_ids_are_mapped_back_to_feature_ids():
-    data = {"features": {"s03": {"value": "yes", "evidence": "删除"}, "S12": "no", "notes": "junk"}}
+    data = {"features": {"permission": {"value": "yes", "evidence": "删除"}, "定时调度": "no", "notes": "junk"}}
     out = coerce_stage_output("extract", data)
     assert out["features"] == {"destructive_ops": {"value": "yes", "evidence": "删除"},
                                "scheduled": {"value": "no", "evidence": ""}}
 
 
 def test_canonical_key_wins_over_alias_and_other_stages_untouched():
-    data = {"features": {"destructive_ops": {"value": "no"}, "s03": {"value": "yes"}}}
+    data = {"features": {"destructive_ops": {"value": "no"}, "permission": {"value": "yes"}}}
     assert coerce_stage_output("infer_retry", data)["features"]["destructive_ops"] == {"value": "no"}
-    design = {"features": {"s03": {"value": "yes"}}}
+    design = {"features": {"permission": {"value": "yes"}}}
     assert coerce_stage_output("design", design) is design
 
 
@@ -45,7 +45,7 @@ class _FakeClient:
 
 
 def test_runner_accepts_component_keyed_output_without_retry(monkeypatch):
-    """复现真实模型的跑偏输出：键为 s03…s17。归一化后应一次通过，不烧重试。"""
+    """复现真实模型的跑偏输出：键为 permission…goal_loop。归一化后应一次通过，不烧重试。"""
     monkeypatch.setenv("MODEL_ID", "test-model")
     comp_keyed = {f"s{i:02d}": {"value": "yes", "evidence": ""} for i in range(3, 18) if i != 15}
     payload = json.dumps({"title": "t", "one_liner": "o", "facts": FACTS, "features": comp_keyed, "unknowns": []})

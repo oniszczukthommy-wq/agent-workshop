@@ -72,8 +72,8 @@ def test_docs_and_tests_cannot_establish_runtime_components(tmp_path):
     (tmp_path / "README.md").write_text(claims)
     (tmp_path / "test_fake.py").write_text(claims)
     inv = scan_project(tmp_path)
-    assert inv.components["s03"].strength == "none"
-    assert inv.components["s03"].doc_files == 2
+    assert inv.components["permission"].strength == "none"
+    assert inv.components["permission"].doc_files == 2
     assert not inv.llm_sdks
     assert inv.acceptance["observable"]["status"] == "fail"
 

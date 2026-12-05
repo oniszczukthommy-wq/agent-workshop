@@ -32,7 +32,7 @@ def test_knowledge_is_consistent():
     for c in COMPONENTS:
         assert (ROOT / c.readme).exists(), c.readme
     targets = {f.component for f in FEATURES}
-    assert targets == set(ids) - {"s01", "s02", "s15"}
+    assert targets == set(ids) - {"agent_loop", "tool_use", "integrated_harness"}
 
 
 # ---------------------------------------------------------------- schema
@@ -57,16 +57,16 @@ def _features(**kw):
 
 def test_rules_always_select_loop_and_tools():
     got = {d.id: d.decision for d in select_components({})}
-    assert got["s01"] == "必选" and got["s02"] == "必选"
-    assert all(v == "待确认" for k, v in got.items() if k not in ("s01", "s02", "s15"))
-    assert got["s15"] == "放弃"
+    assert got["agent_loop"] == "必选" and got["tool_use"] == "必选"
+    assert all(v == "待确认" for k, v in got.items() if k not in ("agent_loop", "tool_use", "integrated_harness"))
+    assert got["integrated_harness"] == "放弃"
 
 
 def test_rules_s15_thresholds():
     got = {d.id: d.decision for d in select_components(_features(destructive_ops="yes", audit_needed="yes", large_knowledge="yes"))}
-    assert got["s15"] == "必选"
+    assert got["integrated_harness"] == "必选"
     got = {d.id: d.decision for d in select_components(_features(destructive_ops="yes", audit_needed="later", large_knowledge="later"))}
-    assert got["s15"] == "二期"
+    assert got["integrated_harness"] == "二期"
 
 
 def test_rules_match_every_eval_case():
@@ -78,9 +78,9 @@ def test_rules_match_every_eval_case():
 def test_scanner_minimal_bot():
     inv = scan_project(ROOT / "evals/reverse/minimal-bot")
     assert "anthropic" in inv.llm_sdks
-    assert inv.components["s01"].strength != "none"
-    assert inv.components["s03"].strength == "none"
-    assert inv.components["s12"].strength == "none"
+    assert inv.components["agent_loop"].strength != "none"
+    assert inv.components["permission"].strength == "none"
+    assert inv.components["cron_scheduler"].strength == "none"
     assert inv.acceptance["testable"]["status"] == "fail"
     assert inv.entry_points == ["src/bot.py"]
 
@@ -91,7 +91,7 @@ def test_scanner_skips_excluded_dirs(tmp_path: Path):
     (tmp_path / "app.py").write_text("print('hi')", encoding="utf-8")
     inv = scan_project(tmp_path)
     assert inv.file_count == 1
-    assert inv.components["s12"].strength == "none"
+    assert inv.components["cron_scheduler"].strength == "none"
 
 
 # ---------------------------------------------------------------- 正向
@@ -137,9 +137,9 @@ def test_reverse_audit_offline(tmp_path: Path):
         assert section in content, section
     assert (tmp_path / "out" / "本该有的PRD.md").exists()
     by_id = {g.id: g for g in audit.gaps}
-    # README 提到删除文件与重启服务 → mock 判 destructive_ops=yes → s03 必选且缺失 → P0
-    assert by_id["s03"].expected == "必选" and by_id["s03"].present == "none" and by_id["s03"].priority == "P0"
-    assert by_id["s01"].verdict == "已具备"
+    # README 提到删除文件与重启服务 → mock 判 destructive_ops=yes → permission 必选且缺失 → P0
+    assert by_id["permission"].expected == "必选" and by_id["permission"].present == "none" and by_id["permission"].priority == "P0"
+    assert by_id["agent_loop"].verdict == "已具备"
     assert 0.0 <= audit.completion <= 1.0
 
 
@@ -148,8 +148,8 @@ def test_reverse_audit_with_prd_overrides_features(tmp_path: Path):
     audit, _ = run_audit(ROOT / "evals/reverse/minimal-bot", MockRunner(), tmp_path / "out",
                          prd_text=prd, log=lambda _m: None)
     by_id = {g.id: g for g in audit.gaps}
-    assert by_id["s12"].expected == "必选" and by_id["s12"].priority == "P0"
-    assert by_id["s09"].expected == "必选"
+    assert by_id["cron_scheduler"].expected == "必选" and by_id["cron_scheduler"].priority == "P0"
+    assert by_id["memory"].expected == "必选"
 
 
 def test_reverse_rejects_missing_dir(tmp_path: Path):

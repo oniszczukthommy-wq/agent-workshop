@@ -153,7 +153,7 @@ def test_text_only_last_turn_asks_for_text_json():
 def _audit_result():
     intent = {"title": "x", "one_liner": "y", "facts": {k: {"value": "v", "status": "待确认"} for k in FACT_IDS},
               "features": {f.id: {"value": "no", "evidence": ""} for f in FEATURES}, "unknowns": ["a"]}
-    return {"intent": intent, "components": {"s01": {"strength": "none", "evidence": []}}}
+    return {"intent": intent, "components": {"agent_loop": {"strength": "none", "evidence": []}}}
 
 
 def test_text_json_missing_one_brace_is_repaired_by_schema():
@@ -235,7 +235,7 @@ def test_runner_without_step_is_rejected():
 
 
 # ---------------------------------------------------------------------------
-# 钩子（s04）
+# 钩子（hooks）
 # ---------------------------------------------------------------------------
 
 def test_before_tool_hook_blocks_without_running_the_tool():
@@ -283,7 +283,7 @@ def test_repeat_guard_blocks_third_identical_call():
 
 
 # ---------------------------------------------------------------------------
-# 收起旧的工具结果（s08）
+# 收起旧的工具结果（context_compact）
 # ---------------------------------------------------------------------------
 
 def _history(rounds, size):
@@ -375,12 +375,12 @@ def test_list_dir_hides_ignored_dirs(project):
 
 
 def _result(evidence):
-    return {"intent": {}, "components": {"s01": {"strength": "strong", "evidence": evidence}}}
+    return {"intent": {}, "components": {"agent_loop": {"strength": "strong", "evidence": evidence}}}
 
 
 def test_evidence_must_come_from_files_actually_read(project):
     files = ProjectFiles(project)
-    check = make_check(files, lambda _r: ["s01"])
+    check = make_check(files, lambda _r: ["agent_loop"])
     ev = [{"file": "src/app.py", "line": 2, "note": "主循环"}]
     assert any("没有读过" in e for e in check(_result(ev)))
     files.read_file({"path": "src/app.py"})
@@ -390,8 +390,8 @@ def test_evidence_must_come_from_files_actually_read(project):
 
 
 def test_required_components_must_be_judged(project):
-    errors = make_check(ProjectFiles(project), lambda _r: ["s01", "s03"])(_result([]))
-    assert any("s03" in e and "必须给出结论" in e for e in errors)
+    errors = make_check(ProjectFiles(project), lambda _r: ["agent_loop", "permission"])(_result([]))
+    assert any("permission" in e and "必须给出结论" in e for e in errors)
 
 
 # ---------------------------------------------------------------------------
@@ -413,7 +413,7 @@ def _audit_script(skip=()):
     finding = {"strength": "strong", "evidence": [{"file": "src/bot.py", "line": 16, "note": "while True 循环调用模型"}]}
     tools = {"strength": "weak", "evidence": [{"file": "src/bot.py", "line": 7, "note": "只有一个 bash 工具"}]}
     components = {cid: {"strength": "none", "evidence": []} for cid in _flagged() if cid not in skip}
-    components.update({"s01": finding, "s02": tools})
+    components.update({"agent_loop": finding, "tool_use": tools})
     return [reply(use("list_dir", {"path": "."}), use("read_file", {"path": "src/bot.py"})),
             reply(use("finish", {"intent": _intent(), "components": components}))]
 
@@ -423,8 +423,8 @@ def test_run_audit_uses_agent_findings(tmp_path):
     audit, doc = run_audit(MINIMAL_BOT, runner, tmp_path / "out", log=quiet)
     assert audit.mode == "agent" and audit.agent_stats == {"files_seen": 1}
     gaps = {g.id: g for g in audit.gaps}
-    assert gaps["s02"].present == "weak"
-    assert gaps["s01"].evidence == ["src/bot.py:16 while True 循环调用模型"]
+    assert gaps["tool_use"].present == "weak"
+    assert gaps["agent_loop"].evidence == ["src/bot.py:16 while True 循环调用模型"]
     report = doc.read_text(encoding="utf-8")
     assert "agent 阅读项目代码" in report and "快速扫描模式" not in report
     assert (tmp_path / "out/stages/audit_agent.transcript.jsonl").exists()
@@ -433,20 +433,20 @@ def test_run_audit_uses_agent_findings(tmp_path):
 def test_scanner_hits_must_be_rechecked_and_unjudged_count_as_none(tmp_path):
     keyword_only = ROOT / "evals/reverse/keyword-only"
     flagged = _flagged(keyword_only)
-    assert {"s03", "s09"} <= set(flagged)          # 扫描器被注释和变量名骗了
+    assert {"permission", "memory"} <= set(flagged)          # 扫描器被注释和变量名骗了
     loop = {"strength": "strong", "evidence": [{"file": "src/agent.py", "line": 42, "note": "while True 调模型"}]}
 
     def finish(skip):
         components = {cid: {"strength": "none", "evidence": []} for cid in flagged if cid != skip}
-        components["s01"] = loop
+        components["agent_loop"] = loop
         return reply(use("finish", {"intent": _intent(), "components": components}, f"f-{skip}"))
 
-    runner = ScriptRunner([reply(use("read_file", {"path": "src/agent.py"})), finish("s09"), finish("")])
+    runner = ScriptRunner([reply(use("read_file", {"path": "src/agent.py"})), finish("memory"), finish("")])
     audit, _ = run_audit(keyword_only, runner, tmp_path / "out", log=quiet)
     rejected = runner.seen_messages[2][-1]["content"][0]["content"]
-    assert "s09" in rejected and "扫描器判为有" in rejected
+    assert "memory" in rejected and "扫描器判为有" in rejected
     present = {g.id: g.present for g in audit.gaps}
-    assert present["s03"] == "none" and present["s09"] == "none"
+    assert present["permission"] == "none" and present["memory"] == "none"
     assert all(present[cid] == "none" for cid in present if cid not in flagged)
 
 
@@ -455,7 +455,7 @@ def test_resume_reuses_agent_findings(tmp_path):
     again = ScriptRunner([])
     audit, _ = run_audit(MINIMAL_BOT, again, tmp_path / "out", log=quiet, resume=True)
     assert audit.mode == "agent" and again.seen_tools == []
-    assert {g.id: g.present for g in audit.gaps}["s02"] == "weak"
+    assert {g.id: g.present for g in audit.gaps}["tool_use"] == "weak"
 
 
 def test_recheck_carries_over_previous_feature_judgments(tmp_path):
@@ -464,12 +464,12 @@ def test_recheck_carries_over_previous_feature_judgments(tmp_path):
     changed = _intent()
     changed["features"]["multi_step"] = {"value": "yes", "evidence": "这次判成要做计划"}
     components = {cid: {"strength": "none", "evidence": []} for cid in _flagged()}
-    components["s01"] = {"strength": "strong", "evidence": [{"file": "src/bot.py", "line": 16, "note": "循环"}]}
+    components["agent_loop"] = {"strength": "strong", "evidence": [{"file": "src/bot.py", "line": 16, "note": "循环"}]}
     again = ScriptRunner([reply(use("read_file", {"path": "src/bot.py"})),
                           reply(use("finish", {"intent": changed, "components": components}))])
     audit, doc = run_audit(MINIMAL_BOT, again, tmp_path / "out", log=quiet)
     assert audit.intent["features"] == first["intent"]["features"]           # 没被这次的判断带跑
-    assert {c["id"]: c["decision"] for c in audit.components}["s05"] == "放弃"
+    assert {c["id"]: c["decision"] for c in audit.components}["task_planning"] == "放弃"
     assert "已按上次检查的特征判断用规则算好" in again.seen_messages[0][0]["content"]
     assert "select_components" not in again.seen_tools[0]
     report = doc.read_text(encoding="utf-8")

@@ -1,6 +1,6 @@
 """组件 demo 的公共启动层。
 
-17 个章节的 code.py 原本各自复制同一段启动代码：读 .env、建 Anthropic 客户端、取 MODEL_ID、
+17 个组件的 code.py 原本各自复制同一段启动代码：读 .env、建 Anthropic 客户端、取 MODEL_ID、
 跑一个 input() 循环。这里把它们收拢到一处，并补上两件原来缺失的事：
 
 1. 没有有效 API Key 时，启动即给出一行中文提示并退出，而不是在第一次对话时抛 401 堆栈；
@@ -28,7 +28,7 @@ _ENV_LOADED = False
 
 
 def load_env() -> None:
-    """加载引擎根目录的 .env（override=True，与各章节原行为一致）。
+    """加载引擎根目录的 .env（override=True，与各组件原行为一致）。
 
     设置 BLUEPRINT_SKIP_DOTENV=1 可跳过读取，供测试在干净环境下启动 demo。
     """
@@ -40,7 +40,7 @@ def load_env() -> None:
         return
     from dotenv import load_dotenv
     # 不传路径：python-dotenv 会从本文件所在目录向上查找，第一个命中的就是引擎根目录的 .env。
-    # 保持与各章节原来的 load_dotenv(override=True) 同一调用形式，测试里的桩函数也兼容。
+    # 保持与各组件原来的 load_dotenv(override=True) 同一调用形式，测试里的桩函数也兼容。
     load_dotenv(override=True)
     # 走兼容网关时不能同时带官方的 AUTH_TOKEN，否则网关会拒绝
     if os.getenv("ANTHROPIC_BASE_URL"):

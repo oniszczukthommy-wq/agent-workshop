@@ -29,23 +29,23 @@
 
 | 优先级 | 组件 | 应有 | 现状 | 判定 | 为什么这类产品需要它 | 去哪看 |
 |---|---|---|---|---|---|---|
-| P0 | s03 权限系统 | 必选 | ❌ 无 | 缺失 | README.md 第 3 行明确「可以执行删除文件、重启服务等操作」，src/bot.py:12 用 shell=True 直接执行模型给出的任意命令。 | s03_permission/README.md |
-| P0 | s04 钩子系统 | 必选 | ❌ 无 | 缺失 | 产品定位是在真实机器上删文件、重启服务，这类操作需要留痕以便追责和排查，但 src/bot.py:16-24 的循环里没有任何记录、埋点或拦截动作。 | s04_hooks/README.md |
-| P1 | s02 工具系统 | 必选 | 🟡 弱 | 薄弱 | 需要调用外部系统/API/数据源（一切基础，恒选） | s02_tool_use/README.md |
-| P2 | s11 后台任务 | 二期 | ❌ 无 | 二期补齐 | 「重启服务」这类操作可能耗时数分钟，但 src/bot.py:12 是同步阻塞的 subprocess.run（未传 timeout），主流程会被卡住，后台化可作为二期方向。 | s11_background_tasks/README.md |
-| P2 | s15 集成 Harness | 二期 | ❌ 无 | 二期补齐 | 含二期共 3 个可选组件，二期集成时需要 | s15_integrated_harness/README.md |
-| ? | s08 上下文压缩 | 待确认 | ❌ 无 | 待确认 | 输入未说明：会话是否很长、工具输出或日志量是否很大？ | s08_context_compact/README.md |
-| - | s01 Agent Loop | 必选 | ✅ 有 | 已具备 | 一切基础：循环 + 工具（一切基础，恒选） | s01_agent_loop/README.md |
-| - | s05 任务规划 | 放弃 | ❌ 无 | 不需要 | src/bot.py:16-24 只有「调模型 → 跑命令 → 回填」的单一循环，没有计划列表、进度汇报或中断恢复机制，材料也未要求。 | s05_todo_write/README.md |
-| - | s06 子 Agent | 放弃 | ❌ 无 | 不需要 | 每次只执行单条 shell 命令，没有探索型子任务或需要压缩上下文的并行调查，材料未体现该需求。 | s06_subagent/README.md |
-| - | s07 技能加载 | 放弃 | ❌ 无 | 不需要 | 仓库只有 src/bot.py 与 README.md，代码里没有任何知识库、技能或文档按需加载的逻辑。 | s07_skill_loading/README.md |
-| - | s09 记忆系统 | 放弃 | ❌ 无 | 不需要 | src/bot.py:28 `history = []` 只存在进程内存里，进程退出即丢失，没有任何持久化读取/写回代码。 | s09_memory/README.md |
-| - | s10 任务系统 | 放弃 | ❌ 无 | 不需要 | 无任务文件、状态快照或断点续跑相关代码，整个会话就是一次终端进程。 | s10_task_system/README.md |
-| - | s12 定时调度 | 放弃 | ❌ 无 | 不需要 | 入口是 src/bot.py:30 的交互式 input(">> ")，没有 cron、定时器或自动触发逻辑。 | s12_cron_scheduler/README.md |
-| - | s13 Agent 团队 | 放弃 | ❌ 无 | 不需要 | 单进程、单会话、共享宿主机工作区，无多 Agent 团队或独立 worktree 隔离。 | s13_agent_teams/README.md |
-| - | s14 MCP 插件 | 放弃 | ❌ 无 | 不需要 | src/bot.py:7-8 的 TOOLS 只定义了内置 bash 一个工具，没有 MCP 客户端或第三方插件接入。 | s14_mcp_plugin/README.md |
-| - | s16 工作流运行时 | 放弃 | ❌ 无 | 不需要 | 流程不是固定阶段序列：是否执行命令、执行什么命令完全由模型输出决定（src/bot.py:20-22 检查 tool_use）。 | s16_workflow_runtime/README.md |
-| - | s17 目标闭环 | 放弃 | ❌ 无 | 不需要 | 循环唯一的结束条件是响应里不再出现 tool_use（src/bot.py:21-22 `if not calls: return`），没有任何独立评估器判断「任务是否真完成」。 | s17_goal_loop/README.md |
+| P0 | permission 权限系统 | 必选 | ❌ 无 | 缺失 | README.md 第 3 行明确「可以执行删除文件、重启服务等操作」，src/bot.py:12 用 shell=True 直接执行模型给出的任意命令。 | components/permission/README.md |
+| P0 | hooks 钩子系统 | 必选 | ❌ 无 | 缺失 | 产品定位是在真实机器上删文件、重启服务，这类操作需要留痕以便追责和排查，但 src/bot.py:16-24 的循环里没有任何记录、埋点或拦截动作。 | components/hooks/README.md |
+| P1 | tool_use 工具系统 | 必选 | 🟡 弱 | 薄弱 | 需要调用外部系统/API/数据源（一切基础，恒选） | components/tool_use/README.md |
+| P2 | background_tasks 后台任务 | 二期 | ❌ 无 | 二期补齐 | 「重启服务」这类操作可能耗时数分钟，但 src/bot.py:12 是同步阻塞的 subprocess.run（未传 timeout），主流程会被卡住，后台化可作为二期方向。 | components/background_tasks/README.md |
+| P2 | integrated_harness 集成 Harness | 二期 | ❌ 无 | 二期补齐 | 含二期共 3 个可选组件，二期集成时需要 | components/integrated_harness/README.md |
+| ? | context_compact 上下文压缩 | 待确认 | ❌ 无 | 待确认 | 输入未说明：会话是否很长、工具输出或日志量是否很大？ | components/context_compact/README.md |
+| - | agent_loop Agent Loop | 必选 | ✅ 有 | 已具备 | 一切基础：循环 + 工具（一切基础，恒选） | components/agent_loop/README.md |
+| - | task_planning 任务规划 | 放弃 | ❌ 无 | 不需要 | src/bot.py:16-24 只有「调模型 → 跑命令 → 回填」的单一循环，没有计划列表、进度汇报或中断恢复机制，材料也未要求。 | components/task_planning/README.md |
+| - | subagent 子 Agent | 放弃 | ❌ 无 | 不需要 | 每次只执行单条 shell 命令，没有探索型子任务或需要压缩上下文的并行调查，材料未体现该需求。 | components/subagent/README.md |
+| - | skill_loading 技能加载 | 放弃 | ❌ 无 | 不需要 | 仓库只有 src/bot.py 与 README.md，代码里没有任何知识库、技能或文档按需加载的逻辑。 | components/skill_loading/README.md |
+| - | memory 记忆系统 | 放弃 | ❌ 无 | 不需要 | src/bot.py:28 `history = []` 只存在进程内存里，进程退出即丢失，没有任何持久化读取/写回代码。 | components/memory/README.md |
+| - | task_system 任务系统 | 放弃 | ❌ 无 | 不需要 | 无任务文件、状态快照或断点续跑相关代码，整个会话就是一次终端进程。 | components/task_system/README.md |
+| - | cron_scheduler 定时调度 | 放弃 | ❌ 无 | 不需要 | 入口是 src/bot.py:30 的交互式 input(">> ")，没有 cron、定时器或自动触发逻辑。 | components/cron_scheduler/README.md |
+| - | agent_teams Agent 团队 | 放弃 | ❌ 无 | 不需要 | 单进程、单会话、共享宿主机工作区，无多 Agent 团队或独立 worktree 隔离。 | components/agent_teams/README.md |
+| - | mcp_plugin MCP 插件 | 放弃 | ❌ 无 | 不需要 | src/bot.py:7-8 的 TOOLS 只定义了内置 bash 一个工具，没有 MCP 客户端或第三方插件接入。 | components/mcp_plugin/README.md |
+| - | workflow_runtime 工作流运行时 | 放弃 | ❌ 无 | 不需要 | 流程不是固定阶段序列：是否执行命令、执行什么命令完全由模型输出决定（src/bot.py:20-22 检查 tool_use）。 | components/workflow_runtime/README.md |
+| - | goal_loop 目标闭环 | 放弃 | ❌ 无 | 不需要 | 循环唯一的结束条件是响应里不再出现 tool_use（src/bot.py:21-22 `if not calls: return`），没有任何独立评估器判断「任务是否真完成」。 | components/goal_loop/README.md |
 
 ## 五要素空位
 
@@ -66,9 +66,9 @@
 
 ## 建议下一步（按顺序做）
 
-1. **缺失：s03 权限系统** —— 先划边界，再给自由。生产级要点：白名单/黑名单、破坏性操作二次确认、审计日志、默认拒绝。参考 `s03_permission/README.md`。
-2. **缺失：s04 钩子系统** —— 挂循环上，不写循环里。生产级要点：PreToolUse 可阻断、PostToolUse 可观察、异常不影响主循环。参考 `s04_hooks/README.md`。
-3. **薄弱：s02 工具系统** —— 循环不变，工具可增。生产级要点：JSON schema 严格、参数校验、错误回传格式统一。参考 `s02_tool_use/README.md`。
+1. **缺失：permission 权限系统** —— 先划边界，再给自由。生产级要点：白名单/黑名单、破坏性操作二次确认、审计日志、默认拒绝。参考 `components/permission/README.md`。
+2. **缺失：hooks 钩子系统** —— 挂循环上，不写循环里。生产级要点：PreToolUse 可阻断、PostToolUse 可观察、异常不影响主循环。参考 `components/hooks/README.md`。
+3. **薄弱：tool_use 工具系统** —— 循环不变，工具可增。生产级要点：JSON schema 严格、参数校验、错误回传格式统一。参考 `components/tool_use/README.md`。
 4. **补齐验收：可容错** —— 工具失败、模型幻觉、超时、越权都有明确降级路径。
 5. **补齐验收：可观测** —— 有日志、有指标、有轨迹数据。
 6. **补齐验收：可测试** —— 核心循环与工具分派有单测，权限与安全有边界测试。
@@ -85,26 +85,26 @@
 7. 部署与权限模型：Agent 以什么系统账号运行、在什么目录下运行、允许触及哪些机器？
 8. 模型与成本约束：是否只用 MODEL_ID 指定的单个模型，单次会话 token/费用上限是多少？
 9. 多轮对话中同一批 tool_use 里多命令顺序执行（src/bot.py:23 列表推导）是否有并发或顺序要求？
-10. 【s08 上下文压缩】会话是否很长、工具输出或日志量是否很大？（现状：❌ 无）
+10. 【context_compact 上下文压缩】会话是否很长、工具输出或日志量是否很大？（现状：❌ 无）
 
 ## 独立复核意见
 
 - 结论：❌ 复核有异议
-- 总评：s03 权限系统判缺失 P0 站得住：意图明确要删文件、重启服务，而 src/bot.py:12 的 shell=True 无任何拦截，证据与优先级都吻合。s04 的 P0 属于把运维场景的审计诉求外部脑补进来，意图中并无依据，需降级或改待确认；s02 的「薄弱」、s11 的「二期补齐」、s15 的「二期补齐」也存在证据或意图支撑不足的问题，建议分别改判并补写理由。
-- [high] s04：判「缺失 / P0」的核心理由是「真实机器上删文件、重启服务需要留痕以便追责」，但反推意图中没有任何审计、合规或追责需求的依据：交付物一项明确写着「没有落盘记录」，约束项也没有合规要求。「需要留痕」是从运维场景外部脑补出来的诉求，按复核标准第 3 条不应据此定 P0。缺失事实本身成立（src/bot.py:16-24 确实没有 hook 注册表或触发点），但应改判为「待确认」或降到 P2 可选项，并把优先级理由改写为「意图未提出审计需求，待确认」。
-- [medium] s02：工具系统判「薄弱」的三条证据中，前两条（TOOLS 定义 schema 完整、run_bash 真正执行并回填）反而说明工具系统可用，只有第三条「没有按 block.name 查表的 dispatch map、没有参数校验」支撑薄弱结论，而其中「加第二个工具必须改循环」属于对二期的推测，产品意图只要求一个 bash 工具，未见多工具需求。单工具场景下硬编码调用属于合理实现，判「薄弱」证据不足，建议改判「已具备」，或把理由改写为「单工具可用，扩展性与参数校验为可改进项（待确认）」，并相应下调优先级。
-- [medium] s11：反推意图在用户与使用方式一项中明确写着「同步阻塞（一个提示符一次问答，执行期间无异步或后台进度）」，这表示用户已接受同步交互，属于明确取舍，并非缺口。判「二期补齐 / P2」的理由（重启服务可能耗时）是从场景推出来的，不是意图中的需求。缺失事实（src/bot.py:12 无 timeout、无队列）成立，但「应该需要」缺乏依据，应改判「不需要」或「待确认」。
-- [medium] s15：理由「含二期共 3 个可选组件，二期集成时需要」是模板套话，没有指出产品意图中的具体依据；而「其余组件」里 s05、s06、s07、s09、s10、s12、s13、s14、s16、s17 均判为「放弃」，能被集成的组件大多是放弃状态，集成 Harness 的前提不成立。证据（缺少 system prompt 组装、裸 while True）只能说明实现简陋，不足以支撑「二期需要补齐集成 Harness」的结论，应改判「待确认」或降级并补充意图依据。
+- 总评：permission 权限系统判缺失 P0 站得住：意图明确要删文件、重启服务，而 src/bot.py:12 的 shell=True 无任何拦截，证据与优先级都吻合。hooks 的 P0 属于把运维场景的审计诉求外部脑补进来，意图中并无依据，需降级或改待确认；tool_use 的「薄弱」、background_tasks 的「二期补齐」、integrated_harness 的「二期补齐」也存在证据或意图支撑不足的问题，建议分别改判并补写理由。
+- [high] hooks：判「缺失 / P0」的核心理由是「真实机器上删文件、重启服务需要留痕以便追责」，但反推意图中没有任何审计、合规或追责需求的依据：交付物一项明确写着「没有落盘记录」，约束项也没有合规要求。「需要留痕」是从运维场景外部脑补出来的诉求，按复核标准第 3 条不应据此定 P0。缺失事实本身成立（src/bot.py:16-24 确实没有 hook 注册表或触发点），但应改判为「待确认」或降到 P2 可选项，并把优先级理由改写为「意图未提出审计需求，待确认」。
+- [medium] tool_use：工具系统判「薄弱」的三条证据中，前两条（TOOLS 定义 schema 完整、run_bash 真正执行并回填）反而说明工具系统可用，只有第三条「没有按 block.name 查表的 dispatch map、没有参数校验」支撑薄弱结论，而其中「加第二个工具必须改循环」属于对二期的推测，产品意图只要求一个 bash 工具，未见多工具需求。单工具场景下硬编码调用属于合理实现，判「薄弱」证据不足，建议改判「已具备」，或把理由改写为「单工具可用，扩展性与参数校验为可改进项（待确认）」，并相应下调优先级。
+- [medium] background_tasks：反推意图在用户与使用方式一项中明确写着「同步阻塞（一个提示符一次问答，执行期间无异步或后台进度）」，这表示用户已接受同步交互，属于明确取舍，并非缺口。判「二期补齐 / P2」的理由（重启服务可能耗时）是从场景推出来的，不是意图中的需求。缺失事实（src/bot.py:12 无 timeout、无队列）成立，但「应该需要」缺乏依据，应改判「不需要」或「待确认」。
+- [medium] integrated_harness：理由「含二期共 3 个可选组件，二期集成时需要」是模板套话，没有指出产品意图中的具体依据；而「其余组件」里 task_planning、subagent、skill_loading、memory、task_system、cron_scheduler、agent_teams、mcp_plugin、workflow_runtime、goal_loop 均判为「放弃」，能被集成的组件大多是放弃状态，集成 Harness 的前提不成立。证据（缺少 system prompt 组装、裸 while True）只能说明实现简陋，不足以支撑「二期需要补齐集成 Harness」的结论，应改判「待确认」或降级并补充意图依据。
 
 ## 证据附录
 
-- **s03 权限系统**：src/bot.py:12 subprocess.run(command, shell=True) 对模型给的任意命令直接执行，执行前没有任何权限判断；src/bot.py:23 tool_use 拿到后立即执行，循环里没有拒绝列表、工作区路径限制或用户审批环节；README.md:3 明确宣称会执行删除文件、重启服务，但代码没有任何对应拦截，属最高风险缺口
-- **s04 钩子系统**：src/bot.py:16 agent_loop 内没有任何 hook 注册表或触发点（无 PreToolUse/PostToolUse/Stop）；src/bot.py:23 工具执行前后均无日志、埋点或扩展回调，全仓库搜索 permission/log/hook 无命中
-- **s02 工具系统**：src/bot.py:7 TOOLS 里以 name/description/input_schema 形式定义了 bash 工具，schema 完整；src/bot.py:11 run_bash 是对应的处理函数，能真正执行命令并返回输出；src/bot.py:23 执行处硬编码调用 run_bash，没有按 block.name 查表的 dispatch map，也没有参数校验和统一错误格式，加第二个工具必须改循环，属残缺实现
-- **s11 后台任务**：src/bot.py:12 subprocess.run 同步阻塞执行，未设 timeout，也没有把慢命令丢到后台或轮询状态；src/bot.py:23 工具结果当场取回后继续循环，无任务队列、无 task_notification 类机制
-- **s15 集成 Harness**：src/bot.py:17 只有一个裸 while True 循环，未组装系统提示词、未接入权限/hooks/记忆/任务等机制；src/bot.py:18 调用模型时只传 tools，没有 system prompt 组装或跨模块状态协调，不构成集成 Harness
-- **s08 上下文压缩**：src/bot.py:13 return r.stdout + r.stderr 全量返回，无长度上限、无截断、无摘要；src/bot.py:24 tool_result 直接 append 进 messages，历史永不压缩或裁剪，长会话会一路膨胀
-- **s01 Agent Loop**：src/bot.py:16 定义 agent_loop(messages)，即模型调用与工具执行的循环主体；src/bot.py:18 把 messages 连同 TOOLS 一起发给模型，取得响应，是循环里真正生效的一步；src/bot.py:20 从响应内容中筛出 type == tool_use 的块，判断是否需要执行工具
+- **permission 权限系统**：src/bot.py:12 subprocess.run(command, shell=True) 对模型给的任意命令直接执行，执行前没有任何权限判断；src/bot.py:23 tool_use 拿到后立即执行，循环里没有拒绝列表、工作区路径限制或用户审批环节；README.md:3 明确宣称会执行删除文件、重启服务，但代码没有任何对应拦截，属最高风险缺口
+- **hooks 钩子系统**：src/bot.py:16 agent_loop 内没有任何 hook 注册表或触发点（无 PreToolUse/PostToolUse/Stop）；src/bot.py:23 工具执行前后均无日志、埋点或扩展回调，全仓库搜索 permission/log/hook 无命中
+- **tool_use 工具系统**：src/bot.py:7 TOOLS 里以 name/description/input_schema 形式定义了 bash 工具，schema 完整；src/bot.py:11 run_bash 是对应的处理函数，能真正执行命令并返回输出；src/bot.py:23 执行处硬编码调用 run_bash，没有按 block.name 查表的 dispatch map，也没有参数校验和统一错误格式，加第二个工具必须改循环，属残缺实现
+- **background_tasks 后台任务**：src/bot.py:12 subprocess.run 同步阻塞执行，未设 timeout，也没有把慢命令丢到后台或轮询状态；src/bot.py:23 工具结果当场取回后继续循环，无任务队列、无 task_notification 类机制
+- **integrated_harness 集成 Harness**：src/bot.py:17 只有一个裸 while True 循环，未组装系统提示词、未接入权限/hooks/记忆/任务等机制；src/bot.py:18 调用模型时只传 tools，没有 system prompt 组装或跨模块状态协调，不构成集成 Harness
+- **context_compact 上下文压缩**：src/bot.py:13 return r.stdout + r.stderr 全量返回，无长度上限、无截断、无摘要；src/bot.py:24 tool_result 直接 append 进 messages，历史永不压缩或裁剪，长会话会一路膨胀
+- **agent_loop Agent Loop**：src/bot.py:16 定义 agent_loop(messages)，即模型调用与工具执行的循环主体；src/bot.py:18 把 messages 连同 TOOLS 一起发给模型，取得响应，是循环里真正生效的一步；src/bot.py:20 从响应内容中筛出 type == tool_use 的块，判断是否需要执行工具
 - **模型 SDK**：anthropic（src/bot.py:3）
 
 本次审计消耗：模型调用 7 次，输入 23245 tokens，输出 11371 tokens，另有 31360 tokens 命中缓存（按 1/10 计入上限）。

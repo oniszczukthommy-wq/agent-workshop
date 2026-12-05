@@ -9,7 +9,7 @@ import pytest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-COMPONENT = ROOT / "s10_task_system" / "code.py"
+COMPONENT = ROOT / "components/task_system" / "code.py"
 
 
 def load_component(workdir: Path):
@@ -30,7 +30,7 @@ def load_component(workdir: Path):
     previous_cwd = Path.cwd()
     previous_model = os.environ.get("MODEL_ID")
 
-    module_name = f"s10_task_system_test_{id(workdir)}"
+    module_name = f"components/task_system_test_{id(workdir)}"
     spec = importlib.util.spec_from_file_location(module_name, COMPONENT)
     assert spec is not None and spec.loader is not None
     module = importlib.util.module_from_spec(spec)

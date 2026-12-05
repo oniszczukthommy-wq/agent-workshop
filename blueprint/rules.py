@@ -46,19 +46,19 @@ def select_components(features: dict[str, dict]) -> list[ComponentDecision]:
             reason = evidence or comp.when
         decisions.append(ComponentDecision(comp.id, comp.name, decision, reason, feat.id))
 
-    # s15：可选组件里「必选」达到 3 个则必选；含二期达到 3 个则二期
-    optional = [d for d in decisions if d.id not in ("s01", "s02", "s15")]
+    # integrated_harness：可选组件里「必选」达到 3 个则必选；含二期达到 3 个则二期
+    optional = [d for d in decisions if d.id not in ("agent_loop", "tool_use", "integrated_harness")]
     mvp = [d for d in optional if d.decision == "必选"]
     later = [d for d in optional if d.decision in ("必选", "二期")]
-    s15 = COMPONENT_BY_ID["s15"]
+    integrated_harness = COMPONENT_BY_ID["integrated_harness"]
     if len(mvp) >= 3:
-        d15 = ComponentDecision("s15", s15.name, "必选",
+        d15 = ComponentDecision("integrated_harness", integrated_harness.name, "必选",
                                 f"第一版已选 {len(mvp)} 个可选组件（{', '.join(x.id for x in mvp)}），需归一到单一循环")
     elif len(later) >= 3:
-        d15 = ComponentDecision("s15", s15.name, "二期",
+        d15 = ComponentDecision("integrated_harness", integrated_harness.name, "二期",
                                 f"含二期共 {len(later)} 个可选组件，二期集成时需要")
     else:
-        d15 = ComponentDecision("s15", s15.name, "放弃", "可选组件不足 3 个，直接在 loop 里挂接即可")
+        d15 = ComponentDecision("integrated_harness", integrated_harness.name, "放弃", "可选组件不足 3 个，直接在 loop 里挂接即可")
     decisions.append(d15)
 
     order = {c.id: i for i, c in enumerate(COMPONENTS)}

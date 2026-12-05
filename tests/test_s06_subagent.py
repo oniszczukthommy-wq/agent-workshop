@@ -9,7 +9,7 @@ from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
-COMPONENT = ROOT / "s06_subagent" / "code.py"
+COMPONENT = ROOT / "components/subagent" / "code.py"
 
 
 def load_component(temp_cwd: Path):
@@ -29,7 +29,7 @@ def load_component(temp_cwd: Path):
     }
     previous_cwd = Path.cwd()
     previous_model_id = os.environ.get("MODEL_ID")
-    spec = importlib.util.spec_from_file_location("s06_subagent_test", COMPONENT)
+    spec = importlib.util.spec_from_file_location("components/subagent_test", COMPONENT)
     if spec is None or spec.loader is None:
         raise RuntimeError(f"Unable to load {COMPONENT}")
     module = importlib.util.module_from_spec(spec)
@@ -117,7 +117,7 @@ def test_subagent_file_tools_keep_the_kernel_permission_boundary():
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         component = load_component(root)
-        outside = root.parent / "s06-outside.txt"
+        outside = root.parent / "subagent-outside.txt"
         block = tool_block(
             "write_file",
             "write_1",

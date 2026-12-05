@@ -9,8 +9,8 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 COURSE_MODULES = [
-    ("s05", REPO_ROOT / "s05_todo_write" / "code.py"),
-    ("s15", REPO_ROOT / "s15_integrated_harness" / "code.py"),
+    ("task_planning", REPO_ROOT / "components/task_planning" / "code.py"),
+    ("integrated_harness", REPO_ROOT / "components/integrated_harness" / "code.py"),
 ]
 
 
@@ -114,9 +114,9 @@ class TodoWriteStringInputTests(unittest.TestCase):
                 self.assertFalse(marker.exists())
 
 
-class S05TodoManagerTests(unittest.TestCase):
+class 任务规划TodoManagerTests(unittest.TestCase):
     def load_s05(self, temp_cwd: Path):
-        return load_course_module("s05", COURSE_MODULES[0][1], temp_cwd)
+        return load_course_module("task_planning", COURSE_MODULES[0][1], temp_cwd)
 
     def test_returns_rendered_progress(self):
         with tempfile.TemporaryDirectory() as tmp:

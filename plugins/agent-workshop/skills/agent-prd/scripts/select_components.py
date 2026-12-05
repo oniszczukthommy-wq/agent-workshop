@@ -27,174 +27,174 @@ FEATURES = [
     {
         "id": "destructive_ops",
         "question": "是否涉及破坏性或敏感操作（删除、写入外部系统、支付、发送消息、隐私数据）？",
-        "component": "s03"
+        "component": "permission"
     },
     {
         "id": "audit_needed",
         "question": "是否需要审计、拦截、埋点、合规记录？",
-        "component": "s04"
+        "component": "hooks"
     },
     {
         "id": "multi_step",
         "question": "单次交付是否需要先列计划再逐步推进并跟踪进度（多轮、可中断、要汇报进展）？固定顺序调用几个工具不算。",
-        "component": "s05"
+        "component": "task_planning"
     },
     {
         "id": "context_heavy",
         "question": "是否会出现上下文爆炸的子任务，或可并行的探索型子任务？",
-        "component": "s06"
+        "component": "subagent"
     },
     {
         "id": "large_knowledge",
         "question": "领域知识库是否庞大、需要按需加载？",
-        "component": "s07"
+        "component": "skill_loading"
     },
     {
         "id": "long_sessions",
         "question": "会话是否很长、工具输出或日志量是否很大？",
-        "component": "s08"
+        "component": "context_compact"
     },
     {
         "id": "cross_session_memory",
         "question": "是否需要跨会话记住用户偏好、决策、历史？",
-        "component": "s09"
+        "component": "memory"
     },
     {
         "id": "persistent_goals",
         "question": "目标是否需要持久化、支持断点续跑？",
-        "component": "s10"
+        "component": "task_system"
     },
     {
         "id": "slow_operations",
         "question": "是否有耗时几分钟以上的慢操作需要不阻塞主流程？",
-        "component": "s11"
+        "component": "background_tasks"
     },
     {
         "id": "scheduled",
         "question": "是否需要定时自动触发？",
-        "component": "s12"
+        "component": "cron_scheduler"
     },
     {
         "id": "parallel_isolated",
         "question": "是否需要多任务并行且各自隔离工作区（多 Agent 团队）？",
-        "component": "s13"
+        "component": "agent_teams"
     },
     {
         "id": "external_ecosystem",
         "question": "是否需要接入外部工具生态（MCP、第三方插件）？",
-        "component": "s14"
+        "component": "mcp_plugin"
     },
     {
         "id": "fixed_orchestration",
         "question": "输入是否把流程写成固定的阶段序列（如「上传→翻译→标注→入库」）且各阶段无需模型临场决策？只描述产品体验、或流程里有模型判断分支的不算。",
-        "component": "s16"
+        "component": "workflow_runtime"
     },
     {
         "id": "auto_completion",
         "question": "是否需要自动判断「何时算完成」（独立评估器）？",
-        "component": "s17"
+        "component": "goal_loop"
     }
 ]
 
 COMPONENTS = [
     {
-        "id": "s01",
+        "id": "agent_loop",
         "name": "Agent Loop",
         "when": "一切基础：循环 + 工具",
         "always": True
     },
     {
-        "id": "s02",
+        "id": "tool_use",
         "name": "工具系统",
         "when": "需要调用外部系统/API/数据源",
         "always": True
     },
     {
-        "id": "s03",
+        "id": "permission",
         "name": "权限系统",
         "when": "涉及破坏性/敏感操作",
         "always": False
     },
     {
-        "id": "s04",
+        "id": "hooks",
         "name": "钩子系统",
         "when": "需要审计、拦截、埋点",
         "always": False
     },
     {
-        "id": "s05",
+        "id": "task_planning",
         "name": "任务规划",
         "when": "多步骤、需跟踪进度",
         "always": False
     },
     {
-        "id": "s06",
+        "id": "subagent",
         "name": "子 Agent",
         "when": "上下文会爆、任务可并行",
         "always": False
     },
     {
-        "id": "s07",
+        "id": "skill_loading",
         "name": "技能加载",
         "when": "领域知识库庞大",
         "always": False
     },
     {
-        "id": "s08",
+        "id": "context_compact",
         "name": "上下文压缩",
         "when": "长会话、日志量大",
         "always": False
     },
     {
-        "id": "s09",
+        "id": "memory",
         "name": "记忆系统",
         "when": "需跨会话记住偏好/决策",
         "always": False
     },
     {
-        "id": "s10",
+        "id": "task_system",
         "name": "任务系统",
         "when": "目标需持久化、断点续跑",
         "always": False
     },
     {
-        "id": "s11",
+        "id": "background_tasks",
         "name": "后台任务",
         "when": "有慢操作需不阻塞",
         "always": False
     },
     {
-        "id": "s12",
+        "id": "cron_scheduler",
         "name": "定时调度",
         "when": "需定时自治触发",
         "always": False
     },
     {
-        "id": "s13",
+        "id": "agent_teams",
         "name": "Agent 团队",
         "when": "多任务并行、需隔离工作区",
         "always": False
     },
     {
-        "id": "s14",
+        "id": "mcp_plugin",
         "name": "MCP 插件",
         "when": "需接入外部工具生态",
         "always": False
     },
     {
-        "id": "s15",
+        "id": "integrated_harness",
         "name": "集成 Harness",
         "when": "上述机制需协同（选了 3 个以上可选组件）",
         "always": False
     },
     {
-        "id": "s16",
+        "id": "workflow_runtime",
         "name": "工作流运行时",
         "when": "编排形态固定",
         "always": False
     },
     {
-        "id": "s17",
+        "id": "goal_loop",
         "name": "目标闭环",
         "when": "需自动判断「何时算完成」",
         "always": False
@@ -230,18 +230,18 @@ def select_components(features: dict) -> list:
         decisions.append({"id": comp["id"], "name": comp["name"], "decision": decision,
                           "reason": reason, "feature": feat["id"]})
 
-    # s15 集成 Harness：可选组件里「必选」达到 3 个则必选；连同二期达到 3 个则二期
-    optional = [d for d in decisions if d["id"] not in ("s01", "s02", "s15")]
+    # integrated_harness 集成 Harness：可选组件里「必选」达到 3 个则必选；连同二期达到 3 个则二期
+    optional = [d for d in decisions if d["id"] not in ("agent_loop", "tool_use", "integrated_harness")]
     mvp = [d for d in optional if d["decision"] == "必选"]
     later = [d for d in optional if d["decision"] in ("必选", "二期")]
-    name15 = COMPONENT_BY_ID["s15"]["name"]
+    name15 = COMPONENT_BY_ID["integrated_harness"]["name"]
     if len(mvp) >= 3:
         d15 = ("必选", "第一版已选 {} 个可选组件（{}），需归一到单一循环".format(len(mvp), ", ".join(d["id"] for d in mvp)))
     elif len(later) >= 3:
         d15 = ("二期", "含二期共 {} 个可选组件，二期集成时需要".format(len(later)))
     else:
         d15 = ("放弃", "可选组件不足 3 个，直接在 loop 里挂接即可")
-    decisions.append({"id": "s15", "name": name15, "decision": d15[0], "reason": d15[1], "feature": ""})
+    decisions.append({"id": "integrated_harness", "name": name15, "decision": d15[0], "reason": d15[1], "feature": ""})
 
     order = {c["id"]: i for i, c in enumerate(COMPONENTS)}
     decisions.sort(key=lambda d: order[d["id"]])

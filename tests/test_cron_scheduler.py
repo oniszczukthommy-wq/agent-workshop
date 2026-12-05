@@ -13,7 +13,7 @@ import pytest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-COMPONENT = ROOT / "s12_cron_scheduler" / "code.py"
+COMPONENT = ROOT / "components/cron_scheduler" / "code.py"
 
 
 def load_component(workdir: Path):

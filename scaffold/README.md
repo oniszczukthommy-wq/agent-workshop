@@ -28,8 +28,8 @@ python agent.py
 1. **改工具**：在 `TOOL_SPECS` 里注册你的领域工具（名称 / 描述 / schema / 处理器）。
 2. **改系统提示词**：在 `SYSTEM_PROMPT` 里写入身份、规则、知识目录。
 3. **改权限**：在 `permission_check()` 里定义审批/拒绝规则。
-4. **硬化**：按需加入重试、超时、上下文压缩、记忆、任务系统（参考 `s01`–`s17` 与 `BLUEPRINT.md`）。
+4. **硬化**：按需加入重试、超时、上下文压缩、记忆、任务系统（参考 `agent_loop`–`goal_loop` 与 `BLUEPRINT.md`）。
 
 ## 从 PRD 推导时
 
-把 `BLUEPRINT.md`（或相关章节）连同 PRD 交给 AI，要求按五步 SOP 推导，产出架构方案后再基于本模板生成代码。
+把 `BLUEPRINT.md`（或相关组件）连同 PRD 交给 AI，要求按五步 SOP 推导，产出架构方案后再基于本模板生成代码。

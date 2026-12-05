@@ -44,19 +44,19 @@ NUMBER = re.compile(r"(\d+(?:\.\d+)?)\s*(?:秒|分钟|小时|天|周|次|岁|%|�
 
 # 必选组件在设计里应该留下的痕迹（只给提醒，不拦交卷）
 COMPONENT_HINTS = {
-    "s04": ("钩子", "hook", "拦截", "审计"),
-    "s05": ("计划", "进度", "todo", "待办"),
-    "s06": ("子 agent", "子agent", "subagent", "子任务"),
-    "s07": ("按需加载", "技能", "知识库", "检索"),
-    "s08": ("压缩", "摘要", "截断"),
-    "s09": ("记忆", "跨会话", "持久化"),
-    "s10": ("任务", "断点", "续跑"),
-    "s11": ("后台", "异步"),
-    "s12": ("定时", "cron", "调度"),
-    "s13": ("团队", "并行", "worktree"),
-    "s14": ("mcp", "插件"),
-    "s16": ("工作流", "流水线", "固定流程", "阶段"),
-    "s17": ("评估", "验收", "完成判断", "评估器"),
+    "hooks": ("钩子", "hook", "拦截", "审计"),
+    "task_planning": ("计划", "进度", "todo", "待办"),
+    "subagent": ("子 agent", "子agent", "subagent", "子任务"),
+    "skill_loading": ("按需加载", "技能", "知识库", "检索"),
+    "context_compact": ("压缩", "摘要", "截断"),
+    "memory": ("记忆", "跨会话", "持久化"),
+    "task_system": ("任务", "断点", "续跑"),
+    "background_tasks": ("后台", "异步"),
+    "cron_scheduler": ("定时", "cron", "调度"),
+    "agent_teams": ("团队", "并行", "worktree"),
+    "mcp_plugin": ("mcp", "插件"),
+    "workflow_runtime": ("工作流", "流水线", "固定流程", "阶段"),
+    "goal_loop": ("评估", "验收", "完成判断", "评估器"),
 }
 
 
@@ -149,8 +149,8 @@ def run_design_agent(input_text: str, extract: dict, decisions: list[dict], runn
         return check_design(result["elements"], result["design"], extract, decisions, input_text)[0]
 
     tools = [
-        Tool("component_card", "查某个 Harness 组件（s01–s17）是什么、什么时候需要、生产级要点。", {
-            "type": "object", "required": ["id"], "properties": {"id": {"type": "string", "description": "如 s03"}}},
+        Tool("component_card", "查某个 Harness 组件（agent_loop–goal_loop）是什么、什么时候需要、生产级要点。", {
+            "type": "object", "required": ["id"], "properties": {"id": {"type": "string", "description": "如 permission"}}},
             component_card),
         Tool("check_design", "交卷前自检：传入草稿（elements 和 design），返回必须改的问题和建议看看的提醒。", {
             "type": "object", "required": ["elements", "design"],

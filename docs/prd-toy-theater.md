@@ -40,15 +40,15 @@
 
 | 组件 | 选否 | 理由 |
 |---|---|---|
-| s01 Agent Loop | ✅ 必选 | 一切基础 |
-| s02 工具系统 | ✅ 必选 | 识别/生成/审核都靠工具 |
-| s03 权限系统 | ✅ 必选 | **儿童内容安全红线** + 照片隐私 |
-| s04 钩子系统 | ✅ 必选 | 生成后自动挂"安全审核"钩子，不污染主循环 |
-| s07 技能加载 | ✅ 必选 | 适龄规范 + 玩具范式库按需注入 |
-| s15 集成 Harness | ✅ 必选 | 上述机制归一循环 |
-| s09 记忆系统 | ⏸ 二期 | 记住孩子年龄/偏好玩具 → 个性化（MVP 可先不做） |
-| s17 目标闭环 | ⏸ 二期 | "剧情算不算合格"自动判断 |
-| s06/s08/s10~s14/s16 | ❌ 放弃 | 单次短会话、无并行、无定时、无多团队 |
+| agent_loop Agent Loop | ✅ 必选 | 一切基础 |
+| tool_use 工具系统 | ✅ 必选 | 识别/生成/审核都靠工具 |
+| permission 权限系统 | ✅ 必选 | **儿童内容安全红线** + 照片隐私 |
+| hooks 钩子系统 | ✅ 必选 | 生成后自动挂"安全审核"钩子，不污染主循环 |
+| skill_loading 技能加载 | ✅ 必选 | 适龄规范 + 玩具范式库按需注入 |
+| integrated_harness 集成 Harness | ✅ 必选 | 上述机制归一循环 |
+| memory 记忆系统 | ⏸ 二期 | 记住孩子年龄/偏好玩具 → 个性化（MVP 可先不做） |
+| goal_loop 目标闭环 | ⏸ 二期 | "剧情算不算合格"自动判断 |
+| subagent/context_compact/task_system~mcp_plugin/workflow_runtime | ❌ 放弃 | 单次短会话、无并行、无定时、无多团队 |
 
 ---
 
@@ -61,7 +61,7 @@ flowchart TD
     U[家长 + 孩子] -->|拍照/读剧情| L1
     L1[① 交互层<br/>手机 App / Web / 小程序 · 同步] --> L2
     L2[② 产品层<br/>会话管理 · 照片上传 · 剧情展示 · 历史记录] --> L3
-    L3[③ Agent 编排层<br/>loop + 工具分发 + 安全钩子s04 + 技能加载s07 + 权限s03] --> L4
+    L3[③ Agent 编排层<br/>loop + 工具分发 + 安全钩子hooks + 技能加载skill_loading + 权限permission] --> L4
     L4[④ 模型层<br/>多模态主模型 视觉理解 + 文本生成 · fallback] --> L3
     L3 --> L5
     L5[⑤ 能力集成层<br/>图片识别 · 剧情生成 · 安全审核 · 知识库] --> L6
@@ -76,7 +76,7 @@ flowchart TD
     end
 ```
 
-**贯穿各层的数据流**：家长拍照 → ①上传 → ②建会话 → ③loop 调 `analyze_photo`（经 ④ 视觉理解）→ 得玩具清单 → 注入 s07 知识调 `generate_story`（经 ④ 生成）→ s04 钩子触发 `safety_check` 审核 → 通过后返回剧情 → ②渲染 → ①家长带孩子演绎；全程日志/轨迹写入 ⑥。
+**贯穿各层的数据流**：家长拍照 → ①上传 → ②建会话 → ③loop 调 `analyze_photo`（经 ④ 视觉理解）→ 得玩具清单 → 注入 skill_loading 知识调 `generate_story`（经 ④ 生成）→ hooks 钩子触发 `safety_check` 审核 → 通过后返回剧情 → ②渲染 → ①家长带孩子演绎；全程日志/轨迹写入 ⑥。
 
 ### 工具清单
 
@@ -118,7 +118,7 @@ flowchart TD
 
 ### 技术栈与部署形态
 
-- **MVP**：单进程 Python，复用 `scaffold/agent.py` 骨架 + s04 钩子 + s07 技能；交互先用 CLI 或极简 Web 传图
+- **MVP**：单进程 Python，复用 `scaffold/agent.py` 骨架 + hooks 钩子 + skill_loading 技能；交互先用 CLI 或极简 Web 传图
 - **模型**：多模态（视觉 + 文本），Anthropic 或 `.env` 里的兼容提供商
 
 ---

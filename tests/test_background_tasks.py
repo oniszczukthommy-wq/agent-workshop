@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-COMPONENT = ROOT / "s11_background_tasks" / "code.py"
+COMPONENT = ROOT / "components/background_tasks" / "code.py"
 
 
 def load_component(workdir: Path):

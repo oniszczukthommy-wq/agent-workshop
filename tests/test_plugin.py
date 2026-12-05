@@ -111,13 +111,13 @@ def test_components_reference_covers_engine_knowledge():
 def test_script_runs_standalone_from_stdin():
     """插件里没有 blueprint 包：脚本必须只靠标准库、从任意目录跑通。"""
     features = {"destructive_ops": {"value": "yes", "evidence": "替用户发消息"},
-                "audit_needed": {"value": "yes"}, "large_knowledge": {"value": "yes"}, "s03": {"value": "yes"}}
+                "audit_needed": {"value": "yes"}, "large_knowledge": {"value": "yes"}, "permission": {"value": "yes"}}
     run = subprocess.run([sys.executable, "-I", str(SCRIPT), "-", "--json"], input=json.dumps(features),
                          capture_output=True, text=True, cwd=str(SCRIPT.parent.parent.parent.parent), timeout=30)
     assert run.returncode == 0, run.stderr
     decisions = {d["id"]: d["decision"] for d in json.loads(run.stdout)}
-    assert decisions["s03"] == "必选" and decisions["s15"] == "必选" and decisions["s12"] == "待确认"
-    assert "s03" in run.stderr                                  # 用组件编号当键会被点名提醒
+    assert decisions["permission"] == "必选" and decisions["integrated_harness"] == "必选" and decisions["cron_scheduler"] == "待确认"
+    assert "permission" in run.stderr                                  # 用组件编号当键会被点名提醒
     table = subprocess.run([sys.executable, "-I", str(SCRIPT), "-"], input="{}", capture_output=True, text=True,
                            timeout=30).stdout
     assert table.startswith("| 组件 | 选否 | 理由 |") and table.count("\n| s") == 17

@@ -386,7 +386,7 @@ CORE = '''
 def permission_check(tool: Tool, args: dict) -> str:
     """Return "allow", "ask", or "deny" for a tool call.
 
-    Override with your product's permission rules (see s03). Default is
+    Override with your product's permission rules (see permission). Default is
     conservative: anything marked "ask" requires human consent.
     """
     if tool.permission == "deny":
@@ -620,7 +620,7 @@ python agent.py
 
 ## Next steps
 
-- Harden: add context compaction (s08), memory (s09), or tasks (s10) as your PRD demands.
+- Harden: add context compaction (context_compact), memory (memory), or tasks (task_system) as your PRD demands.
 - See the repository `BLUEPRINT.md` for the full component library and derivation SOP.
 """
 

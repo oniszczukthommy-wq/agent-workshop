@@ -208,7 +208,7 @@ def make_check(files: ProjectFiles, required: Callable[[dict], list[str]]) -> Ca
         findings = result["components"]
         for cid in findings:
             if cid not in COMPONENT_BY_ID:
-                errors.append(f"components.{cid}: 不是组件编号，应为 s01–s17")
+                errors.append(f"components.{cid}: 不是组件编号，应为 agent_loop–goal_loop")
         for cid in required(result):
             if cid not in findings:
                 errors.append(f"components.{cid}: 它是必选/二期/待确认，或扫描器判为有，必须给出结论")
@@ -255,8 +255,8 @@ def _tools(files: ProjectFiles, with_select: bool) -> list[Tool]:
             "type": "object", "required": ["pattern"],
             "properties": {"pattern": {"type": "string"}, "path": {**path_prop, "description": "只在这个目录或文件里搜，默认整个项目"}}},
             files.search),
-        Tool("component_card", "查某个 Harness 组件（s01–s17）是什么、在代码里通常长什么样。", {
-            "type": "object", "required": ["id"], "properties": {"id": {"type": "string", "description": "如 s03"}}},
+        Tool("component_card", "查某个 Harness 组件（agent_loop–goal_loop）是什么、在代码里通常长什么样。", {
+            "type": "object", "required": ["id"], "properties": {"id": {"type": "string", "description": "如 permission"}}},
             component_card),
     ]
     if with_select:

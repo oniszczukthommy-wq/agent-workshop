@@ -1,4 +1,4 @@
-"""s13 / s15 按小节拆成 *_parts/ 文件；code.py 的文档字符串必须列出每个分节文件和每个 `# -- 小节 --` 标记。"""
+"""agent_teams / integrated_harness 按小节拆成 *_parts/ 文件；code.py 的文档字符串必须列出每个分节文件和每个 `# -- 小节 --` 标记。"""
 import ast
 import re
 from pathlib import Path
@@ -8,7 +8,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 
 
-@pytest.mark.parametrize("chapter", ["s13_agent_teams", "s15_integrated_harness"])
+@pytest.mark.parametrize("chapter", ["components/agent_teams", "components/integrated_harness"])
 def test_docstring_lists_every_part_and_section_marker(chapter):
     folder = ROOT / chapter
     source = (folder / "code.py").read_text(encoding="utf-8")
@@ -25,7 +25,7 @@ def test_docstring_lists_every_part_and_section_marker(chapter):
     assert not missing, f"{chapter} 文档字符串分节地图漏了：{missing}"
 
 
-@pytest.mark.parametrize("chapter", ["s13_agent_teams", "s15_integrated_harness"])
+@pytest.mark.parametrize("chapter", ["components/agent_teams", "components/integrated_harness"])
 def test_code_py_is_only_docstring_and_loader(chapter):
     source = (ROOT / chapter / "code.py").read_text(encoding="utf-8")
     assert source.count("\n") < 150, "code.py 应只剩文档字符串和加载器；新代码请写进分节文件"

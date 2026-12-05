@@ -10,7 +10,7 @@ import pytest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-COMPONENT = ROOT / "s09_memory" / "code.py"
+COMPONENT = ROOT / "components/memory" / "code.py"
 
 
 def load_component(workdir: Path):

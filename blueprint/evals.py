@@ -2,7 +2,7 @@
 
 离线（默认）：
   1. 规则回归：expected.features → select_components == expected.components
-  2. 管线回归：mock 跑通正向三题、反向两题，文档必须包含关键章节；
+  2. 管线回归：mock 跑通正向三题、反向两题，文档必须包含关键组件；
      并守住下限：标准答案判「放弃」的组件，mock 不得判成必选/二期
 真模型（--real [--repeat N]）：
   正向三题各跑 N 次「需求拆解」（含特征多数票），统计特征判断与标准答案的一致率，单次判断与取多数分开统计；
@@ -57,7 +57,7 @@ def check_forward_pipeline(case: Path, runner, out_dir: Path) -> list[str]:
     text = (case / "input.md").read_text(encoding="utf-8")
     plan, doc = run_plan(text, runner, out_dir, log=lambda _m: None)
     content = doc.read_text(encoding="utf-8")
-    problems = [f"文档缺少章节「{s}」" for s in PLAN_SECTIONS if s not in content]
+    problems = [f"文档缺少组件「{s}」" for s in PLAN_SECTIONS if s not in content]
     if len(plan.components) != 17:
         problems.append(f"组件数应为 17，实际 {len(plan.components)}")
     expected = json.loads((case / "expected.json").read_text(encoding="utf-8"))
@@ -82,7 +82,7 @@ def check_reverse_pipeline(case: Path, target: Path, runner, out_dir: Path):
     shutil.copytree(target, project, ignore=shutil.ignore_patterns("expected.json", "target.txt", "__pycache__"))
     audit, doc = run_audit(project, runner, out_dir, log=lambda _m: None)
     content = doc.read_text(encoding="utf-8")
-    problems = [f"报告缺少章节「{s}」" for s in AUDIT_SECTIONS if s not in content]
+    problems = [f"报告缺少组件「{s}」" for s in AUDIT_SECTIONS if s not in content]
     expected = json.loads((case / "expected.json").read_text(encoding="utf-8"))
     present = {cid: c["strength"] for cid, c in audit.inventory_brief["components"].items()}
     present.update({g.id: g.present for g in audit.gaps})

@@ -2,7 +2,7 @@
 """
 Production Agent Skeleton — build your product from this template.
 
-Compared to the component reference implementations (s01-s17), this adds:
+Compared to the component reference implementations (agent_loop-goal_loop), this adds:
   - externalized config (env + YAML)
   - structured logging
   - retry + timeout on model calls
@@ -200,7 +200,7 @@ TOOL_DEFS = [
 def permission_check(tool: Tool, args: dict) -> str:
     """Return "allow", "ask", or "deny" for a tool call.
 
-    Override this function with your product's permission rules (see s03).
+    Override this function with your product's permission rules (see permission).
     The default is conservative: anything marked "ask" requires human consent.
     """
     if tool.permission == "deny":

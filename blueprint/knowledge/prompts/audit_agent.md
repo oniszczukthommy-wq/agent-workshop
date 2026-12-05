@@ -44,7 +44,7 @@ features 的键必须是上面列出的 feature_id（如 destructive_ops），�
     "unknowns": ["项目材料没回答、要问项目作者的问题"]
   }},
   "components": {{
-    "s03": {{"strength": "strong" | "weak" | "none", "evidence": [{{"file": "src/guard.py", "line": 42, "note": "删除文件前弹窗让用户确认"}}]}},
+    "permission": {{"strength": "strong" | "weak" | "none", "evidence": [{{"file": "src/guard.py", "line": 42, "note": "删除文件前弹窗让用户确认"}}]}},
     ...
   }}
 }}

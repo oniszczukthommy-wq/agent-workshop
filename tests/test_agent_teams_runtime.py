@@ -15,25 +15,25 @@ from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
-COMPONENT = ROOT / "s13_agent_teams" / "code.py"
+COMPONENT = ROOT / "components/agent_teams" / "code.py"
 DOWNSTREAM_COMPONENTS = (
-    ROOT / "s15_integrated_harness" / "code.py",
+    ROOT / "components/integrated_harness" / "code.py",
 )
 RUNTIME_COMPONENTS = (COMPONENT, *DOWNSTREAM_COMPONENTS)
 MCP_COMPONENTS = (
-    ROOT / "s14_mcp_plugin" / "code.py",
-    ROOT / "s15_integrated_harness" / "code.py",
+    ROOT / "components/mcp_plugin" / "code.py",
+    ROOT / "components/integrated_harness" / "code.py",
 )
 BACKGROUND_COMPONENTS = tuple(
     ROOT / name / "code.py" for name in (
-        "s11_background_tasks",
-        "s15_integrated_harness",
+        "components/background_tasks",
+        "components/integrated_harness",
     )
 )
 CRON_COMPONENTS = tuple(
     ROOT / name / "code.py" for name in (
-        "s12_cron_scheduler",
-        "s15_integrated_harness",
+        "components/cron_scheduler",
+        "components/integrated_harness",
     )
 )
 
@@ -312,7 +312,7 @@ class AgentTeamsRuntimeTests(unittest.TestCase):
     def test_mcp_component_builds_on_the_base_kernel(self):
         with tempfile.TemporaryDirectory() as tmp:
             component = load_component(
-                Path(tmp), ROOT / "s14_mcp_plugin" / "code.py"
+                Path(tmp), ROOT / "components/mcp_plugin" / "code.py"
             )
             tools_before, handlers_before = component.assemble_tool_pool()
             self.assertEqual(
@@ -351,7 +351,7 @@ class AgentTeamsRuntimeTests(unittest.TestCase):
                         input={"command": "exit 7", "run_in_background": True},
                     )
                     if component_path.parent.name in {
-                        "s14_mcp_plugin", "s15_integrated_harness"
+                        "components/mcp_plugin", "components/integrated_harness"
                     }:
                         bg_id = component.start_background_task(block, {})
                     else:
@@ -459,7 +459,7 @@ class AgentTeamsRuntimeTests(unittest.TestCase):
                         content=[], stop_reason="end_turn"
                     )
                     messages = []
-                    if component_path.parent.name == "s15_integrated_harness":
+                    if component_path.parent.name == "components/integrated_harness":
                         component.agent_loop(messages, {}, "scheduled delivery")
                     else:
                         component.agent_loop(messages, {})
@@ -492,7 +492,7 @@ class AgentTeamsRuntimeTests(unittest.TestCase):
                     )
 
                     messages = []
-                    if component_path.parent.name == "s15_integrated_harness":
+                    if component_path.parent.name == "components/integrated_harness":
                         component.agent_loop(messages, {}, "scheduled retry")
                     else:
                         component.agent_loop(messages, {})
@@ -597,7 +597,7 @@ class AgentTeamsRuntimeTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             component = load_component(
-                root, ROOT / "s15_integrated_harness" / "code.py"
+                root, ROOT / "components/integrated_harness" / "code.py"
             )
             outside = root.parent / f"outside-{time.time_ns()}.txt"
             block = types.SimpleNamespace(
@@ -761,7 +761,7 @@ class AgentTeamsRuntimeTests(unittest.TestCase):
     def test_s15_teammate_dispatch_runs_permission_and_post_hooks(self):
         with tempfile.TemporaryDirectory() as tmp:
             component = load_component(
-                Path(tmp), ROOT / "s15_integrated_harness" / "code.py"
+                Path(tmp), ROOT / "components/integrated_harness" / "code.py"
             )
             block = types.SimpleNamespace(
                 name="write_file",
@@ -806,7 +806,7 @@ class AgentTeamsRuntimeTests(unittest.TestCase):
     def test_s15_teammate_reads_shutdown_between_tool_rounds(self):
         with tempfile.TemporaryDirectory() as tmp:
             component = load_component(
-                Path(tmp), ROOT / "s15_integrated_harness" / "code.py"
+                Path(tmp), ROOT / "components/integrated_harness" / "code.py"
             )
             entered = threading.Event()
             release = threading.Event()
@@ -1129,7 +1129,7 @@ class AgentTeamsRuntimeTests(unittest.TestCase):
     def test_s15_completed_background_task_wakes_the_agent_once(self):
         with tempfile.TemporaryDirectory() as tmp:
             component = load_component(
-                Path(tmp), ROOT / "s15_integrated_harness" / "code.py"
+                Path(tmp), ROOT / "components/integrated_harness" / "code.py"
             )
             seen_messages = []
 
@@ -1170,7 +1170,7 @@ class AgentTeamsRuntimeTests(unittest.TestCase):
     def test_s15_background_results_have_one_atomic_consumer(self):
         with tempfile.TemporaryDirectory() as tmp:
             component = load_component(
-                Path(tmp), ROOT / "s15_integrated_harness" / "code.py"
+                Path(tmp), ROOT / "components/integrated_harness" / "code.py"
             )
 
             class CoordinatedLock:
@@ -1211,7 +1211,7 @@ class AgentTeamsRuntimeTests(unittest.TestCase):
     def test_s15_background_ids_are_allocated_atomically(self):
         with tempfile.TemporaryDirectory() as tmp:
             component = load_component(
-                Path(tmp), ROOT / "s15_integrated_harness" / "code.py"
+                Path(tmp), ROOT / "components/integrated_harness" / "code.py"
             )
 
             class TrackingLock:
@@ -1267,7 +1267,7 @@ class AgentTeamsRuntimeTests(unittest.TestCase):
     def test_s15_background_hook_failure_reaches_terminal_state(self):
         with tempfile.TemporaryDirectory() as tmp:
             component = load_component(
-                Path(tmp), ROOT / "s15_integrated_harness" / "code.py"
+                Path(tmp), ROOT / "components/integrated_harness" / "code.py"
             )
             block = types.SimpleNamespace(
                 id="tool-hook",
@@ -1296,7 +1296,7 @@ class AgentTeamsRuntimeTests(unittest.TestCase):
     def test_s15_background_thread_start_failure_rolls_back_task(self):
         with tempfile.TemporaryDirectory() as tmp:
             component = load_component(
-                Path(tmp), ROOT / "s15_integrated_harness" / "code.py"
+                Path(tmp), ROOT / "components/integrated_harness" / "code.py"
             )
             block = types.SimpleNamespace(
                 id="tool-start",
@@ -1321,7 +1321,7 @@ class AgentTeamsRuntimeTests(unittest.TestCase):
     def test_s15_background_start_failure_becomes_tool_result(self):
         with tempfile.TemporaryDirectory() as tmp:
             component = load_component(
-                Path(tmp), ROOT / "s15_integrated_harness" / "code.py"
+                Path(tmp), ROOT / "components/integrated_harness" / "code.py"
             )
             block = types.SimpleNamespace(
                 type="tool_use",

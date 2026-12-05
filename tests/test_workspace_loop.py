@@ -89,16 +89,16 @@ def test_revise_reruns_plan_and_logs_component_diff(tmp_path):
     from blueprint.forward import run_plan
     run_plan((ws / "PRD.md").read_text(encoding="utf-8"), MockRunner(), ws, log=quiet)
     before = {c["id"]: c["decision"] for c in json.loads((ws / "plan.json").read_text())["components"]}
-    assert before["s12"] == "必选"          # 「每天」是强信号
+    assert before["cron_scheduler"] == "必选"          # 「每天」是强信号
 
     result = revise_workspace(ws, "新增：需要定时每天早上 8 点跑，并且要审计每一次删除邮件的操作",
                               MockRunner(), log=quiet)
     assert result["new_version"] == 2
     after = {c["id"]: c["decision"] for c in json.loads((ws / "plan.json").read_text())["components"]}
-    assert after["s03"] == "必选" and after["s04"] == "必选"
-    assert ("s03", before["s03"], "必选") in result["diff"]
+    assert after["permission"] == "必选" and after["hooks"] == "必选"
+    assert ("permission", before["permission"], "必选") in result["diff"]
     log = (ws / "迭代记录.md").read_text(encoding="utf-8")
-    assert "V2 · 新需求" in log and "选型变化" in log and "s03" in log
+    assert "V2 · 新需求" in log and "选型变化" in log and "permission" in log
     assert (ws / "方案.md").read_text(encoding="utf-8").count("# PRD 推导方案") == 1
 
 
@@ -167,7 +167,7 @@ def test_verify_checks_skeleton_against_plan_selection(tmp_path):
     run_plan((ws / "PRD.md").read_text(encoding="utf-8"), MockRunner(), ws, log=quiet)
     plan = json.loads((ws / "plan.json").read_text(encoding="utf-8"))
     for c in plan["components"]:
-        if c["id"] == "s07":
+        if c["id"] == "skill_loading":
             c["decision"] = "待确认"
     (ws / "plan.json").write_text(json.dumps(plan, ensure_ascii=False), encoding="utf-8")
     (ws / "skeleton" / "agent.py").write_text("def loop():\n    pass\n", encoding="utf-8")
@@ -175,7 +175,7 @@ def test_verify_checks_skeleton_against_plan_selection(tmp_path):
     audit, doc = verify_workspace(ws, runner, log=quiet)
     assert audit.basis == "plan"
     assert {c["id"]: c["decision"] for c in audit.components} == {c["id"]: c["decision"] for c in plan["components"]}
-    assert not any(g.id == "s07" and g.priority == "P0" for g in audit.gaps)
+    assert not any(g.id == "skill_loading" and g.priority == "P0" for g in audit.gaps)
     assert "方案.md 的组件选型" in doc.read_text(encoding="utf-8")
 
 
@@ -191,17 +191,17 @@ def test_assumed_facts_are_not_reported_as_settled():
 
 
 def test_background_signal_ignores_queued_words():
-    """s11 后台任务不能因为代码里有 queued、cron_queue 这类词就被扫描命中。"""
+    """background_tasks 后台任务不能因为代码里有 queued、cron_queue 这类词就被扫描命中。"""
     import re
     from blueprint.knowledge import COMPONENT_BY_ID
-    signals = COMPONENT_BY_ID["s11"].signals
+    signals = COMPONENT_BY_ID["background_tasks"].signals
     hit = lambda line: any(re.search(sig, line) for sig in signals)
     assert not hit('status = "queued"') and not hit("self.cron_queue.append(job)")
     assert hit("q = queue.Queue()") and hit("jobs = asyncio.Queue()")
 
 
 def test_component_diff_lists_changes_only():
-    assert component_diff({"s03": "待确认", "s04": "必选"}, {"s03": "必选", "s04": "必选"}) == [("s03", "待确认", "必选")]
+    assert component_diff({"permission": "待确认", "hooks": "必选"}, {"permission": "必选", "hooks": "必选"}) == [("permission", "待确认", "必选")]
 
 
 def test_cli_loop_end_to_end_mock(tmp_path, monkeypatch):
@@ -246,7 +246,7 @@ def test_revise_quick_mode_reselects_without_touching_design(tmp_path):
     runner = MockRunner()
     result = revise_workspace(ws, "新增：要审计每一次删除邮件的操作", runner, log=quiet, quick=True)
     assert runner.calls == ["extract"]                       # 只有一次模型调用
-    assert result["doc"] is None and ("s03", "待确认", "必选") in result["diff"]
+    assert result["doc"] is None and ("permission", "待确认", "必选") in result["diff"]
     assert (ws / "plan.json").read_bytes() == plan_before and (ws / "方案.md").read_bytes() == doc_before
     assert "快速模式" in (ws / "迭代记录.md").read_text(encoding="utf-8")
     # 之后全量重推时，需求拆解直接沿用快速模式的缓存
@@ -309,7 +309,7 @@ def test_revise_keeps_untouched_features_from_previous_version(tmp_path):
     plan = json.loads((ws / "plan.json").read_text(encoding="utf-8"))
     plan["features"]["external_ecosystem"] = {"value": "yes", "evidence": "要接日历"}
     for c in plan["components"]:
-        if c["id"] == "s14":
+        if c["id"] == "mcp_plugin":
             c["decision"] = "必选"
     (ws / "plan.json").write_text(json.dumps(plan, ensure_ascii=False), encoding="utf-8")
 
@@ -318,9 +318,9 @@ def test_revise_keeps_untouched_features_from_previous_version(tmp_path):
     kept = after["features"]["external_ecosystem"]
     assert kept["value"] == "yes" and kept["evidence"].startswith("沿用 V1 的判断")
     assert after["features"]["scheduled"]["value"] == "yes"                     # 新需求涉及的照常重新判断
-    assert not any(cid == "s14" for cid, _a, _b in result["diff"])
+    assert not any(cid == "mcp_plugin" for cid, _a, _b in result["diff"])
     log = (ws / "迭代记录.md").read_text(encoding="utf-8")
-    assert "重新判断：s12 定时调度；其余沿用 V1 的判断" in log
+    assert "重新判断：cron_scheduler 定时调度；其余沿用 V1 的判断" in log
 
 
 def test_revise_can_turn_stabilizing_off(tmp_path):
@@ -344,13 +344,13 @@ def test_review_knows_empty_gap_table_means_all_required_present(tmp_path):
     project = tmp_path / "proj"
     project.mkdir()
     (project / "agent.py").write_text("def loop():\n    pass\n", encoding="utf-8")
-    expected = [{"id": "s01", "name": "Agent Loop", "decision": "放弃", "reason": "测试"},
-                {"id": "s13", "name": "Agent 团队", "decision": "放弃", "reason": "测试"}]
+    expected = [{"id": "agent_loop", "name": "Agent Loop", "decision": "放弃", "reason": "测试"},
+                {"id": "agent_teams", "name": "Agent 团队", "decision": "放弃", "reason": "测试"}]
     run_audit(project, Recording(), tmp_path / "out", prd_text="一个助手", log=quiet, fast=True, expected=expected)
     review = prompts["audit_review"]
     assert "差距表为空，表示必选组件都已具备" in review
     others = review.split("## 其余组件（供参考，不用复核）", 1)[1].split("##", 1)[0]
-    assert '"s13"' in others and '"不需要"' in others
+    assert '"agent_teams"' in others and '"不需要"' in others
 
 
 def test_cli_rejects_quick_with_no_plan_and_eval_has_no_out(capsys):
@@ -377,4 +377,4 @@ def test_plan_resume_keeps_overrides_from_revise(tmp_path):
 
     plan, _doc = run_plan(prd, MockRunner(), ws, resume=True, log=quiet)
     assert plan.extract["features"]["destructive_ops"] == overrides["destructive_ops"]
-    assert {c["id"]: c["decision"] for c in plan.components}["s03"] == "必选"     # 沿用的判断真的进了选型
+    assert {c["id"]: c["decision"] for c in plan.components}["permission"] == "必选"     # 沿用的判断真的进了选型

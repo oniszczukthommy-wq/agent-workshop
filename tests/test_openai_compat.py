@@ -54,7 +54,7 @@ def test_agent_tool_round_trip_keeps_pairing_and_reasoning():
     replies = [
         _reply({"content": None, "reasoning_content": "先查一下",
                 "tool_calls": [{"id": "call_1", "type": "function",
-                                "function": {"name": "lookup", "arguments": '{"q": "s03"}'}}]}, "tool_calls"),
+                                "function": {"name": "lookup", "arguments": '{"q": "permission"}'}}]}, "tool_calls"),
         _reply({"content": None, "tool_calls": [{"id": "call_2", "type": "function",
                 "function": {"name": "finish", "arguments": '{"answer": "好了"}'}}]}, "tool_calls"),
     ]
@@ -70,8 +70,8 @@ def test_agent_tool_round_trip_keeps_pairing_and_reasoning():
     msgs = second["messages"]
     call = next(i for i, m in enumerate(msgs) if m.get("tool_calls"))
     assert msgs[call]["reasoning_content"] == "先查一下"
-    assert msgs[call]["tool_calls"][0]["function"] == {"name": "lookup", "arguments": '{"q": "s03"}'}
-    assert msgs[call + 1] == {"role": "tool", "tool_call_id": "call_1", "content": "查到了 s03"}
+    assert msgs[call]["tool_calls"][0]["function"] == {"name": "lookup", "arguments": '{"q": "permission"}'}
+    assert msgs[call + 1] == {"role": "tool", "tool_call_id": "call_1", "content": "查到了 permission"}
 
 
 def test_message_translation_splits_tool_results_from_text():

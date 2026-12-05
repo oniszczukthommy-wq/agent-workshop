@@ -116,7 +116,7 @@ def coerce_stage_output(stage: str, data: Any) -> Any:
     """在 schema 校验之前，把模型输出里「结构对、写法偏」的地方拉回标准形态。
 
     目前只处理 features 块（extract / infer / vote_features 阶段）：
-    - 键写成组件编号（s03）而不是特征 id（destructive_ops）→ 按映射表改回来；
+    - 键写成组件编号（permission）而不是特征 id（destructive_ops）→ 按映射表改回来；
       真实模型跑题库时出现过这种输出，当时所有特征都被当成 unknown，整份方案全部「待确认」。
     - 值写成裸字符串（"yes"）而不是对象 → 包成 {"value": "yes", "evidence": ""}。
     - 既不是特征 id 也不是组件编号的键 → 丢弃，避免多余字段触发校验失败。

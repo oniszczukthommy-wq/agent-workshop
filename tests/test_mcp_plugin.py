@@ -10,7 +10,7 @@ import pytest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-COMPONENT = ROOT / "s14_mcp_plugin" / "code.py"
+COMPONENT = ROOT / "components/mcp_plugin" / "code.py"
 
 
 def load_component(workdir: Path, component_path: Path = COMPONENT):
@@ -192,11 +192,11 @@ def test_permission_hook_denies_unconfirmed_external_tool(monkeypatch) -> None:
         assert component.permission_hook(block) == "Permission denied by user"
 
 
-def test_s15_integrated_harness_discovers_and_dispatches_mcp_tools(
+def test_components/integrated_harness_discovers_and_dispatches_mcp_tools(
     tmp_path: Path,
 ) -> None:
     component = load_component(
-        tmp_path, ROOT / "s15_integrated_harness" / "code.py"
+        tmp_path, ROOT / "components/integrated_harness" / "code.py"
     )
 
     _, handlers_before = component.assemble_tool_pool()

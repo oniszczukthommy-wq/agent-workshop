@@ -153,7 +153,7 @@ def _finish(components, uid):
 def test_audit_with_prd_votes_on_prd_not_agent(tmp_path):
     loop = {"strength": "strong", "evidence": [{"file": "src/bot.py", "line": 16, "note": "while True 调模型"}]}
     same = _mock_features("运维命令行助手，帮工程师执行 shell 命令。")
-    components = {f"s{i:02d}": {"strength": "none", "evidence": []} for i in range(1, 18)} | {"s01": loop}
+    components = {f"s{i:02d}": {"strength": "none", "evidence": []} for i in range(1, 18)} | {"agent_loop": loop}
     runner = VoteRunner([same, same], script=[
         {"content": [_use("read_file", {"path": "src/bot.py"}, "r")], "stop_reason": "tool_use"},
         _finish(components, "f1")])
@@ -166,7 +166,7 @@ def test_audit_with_prd_votes_on_prd_not_agent(tmp_path):
 def test_audit_without_prd_does_not_vote(tmp_path):
     """没给 PRD 时另外两票只能看 agent 的总结，实测反而更不稳，所以不投（见维护手册）。"""
     loop = {"strength": "strong", "evidence": [{"file": "src/bot.py", "line": 16, "note": "while True 调模型"}]}
-    components = {f"s{i:02d}": {"strength": "none", "evidence": []} for i in range(1, 18)} | {"s01": loop}
+    components = {f"s{i:02d}": {"strength": "none", "evidence": []} for i in range(1, 18)} | {"agent_loop": loop}
     runner = VoteRunner([], script=[
         {"content": [_use("read_file", {"path": "src/bot.py"}, "r")], "stop_reason": "tool_use"},
         _finish(components, "f1")])

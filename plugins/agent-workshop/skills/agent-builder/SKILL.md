@@ -87,7 +87,7 @@ level 0～4 依次是：最小循环、加读写工具与生产基础（配置�
 |---|---|---|
 | 没有方案就写代码 | 方向错、返工 | 先用 agent-prd 出方案并确认 |
 | 僵化工作流 | 无法适应输入变化 | 给工具，让模型决定 |
-| 把所有知识塞进提示词 | 上下文膨胀 | 按需加载（s07） |
+| 把所有知识塞进提示词 | 上下文膨胀 | 按需加载（skill_loading） |
 | 默默偏离方案 | 文档和代码对不上，下一轮没法迭代 | 先改方案，再改代码 |
 | demo 级产出 | 无法交付 | 过全部验收标准 |
 
@@ -101,4 +101,4 @@ level 0～4 依次是：最小循环、加读写工具与生产基础（配置�
 
 **组件参考**（方案里的组件编号对应的参考实现和讲解，在 Agent 工坊仓库里）：
 `https://github.com/oniszczukthommy-wq/agent-workshop/tree/main/{目录}`，目录名为：
-s01_agent_loop、s02_tool_use、s03_permission、s04_hooks、s05_todo_write、s06_subagent、s07_skill_loading、s08_context_compact、s09_memory、s10_task_system、s11_background_tasks、s12_cron_scheduler、s13_agent_teams、s14_mcp_plugin、s15_integrated_harness、s16_workflow_runtime、s17_goal_loop。每个目录里有 README.md（讲解）和 code.py（可运行的参考实现）。用到哪个组件再去读哪个，不要一次全读。
+components/agent_loop、components/tool_use、components/permission、components/hooks、components/task_planning、components/subagent、components/skill_loading、components/context_compact、components/memory、components/task_system、components/background_tasks、components/cron_scheduler、components/agent_teams、components/mcp_plugin、components/integrated_harness、components/workflow_runtime、components/goal_loop。每个目录里有 README.md（讲解）和 code.py（可运行的参考实现）。用到哪个组件再去读哪个，不要一次全读。

@@ -13,23 +13,23 @@ ROOT = Path(__file__).resolve().parents[1]
 COMPONENTS = tuple(
     ROOT / chapter / "code.py"
     for chapter in (
-        "s01_agent_loop",
-        "s02_tool_use",
-        "s03_permission",
-        "s04_hooks",
-        "s05_todo_write",
-        "s06_subagent",
-        "s07_skill_loading",
-        "s08_context_compact",
-        "s09_memory",
-        "s10_task_system",
-        "s11_background_tasks",
-        "s12_cron_scheduler",
-        "s13_agent_teams",
-        "s14_mcp_plugin",
+        "components/agent_loop",
+        "components/tool_use",
+        "components/permission",
+        "components/hooks",
+        "components/task_planning",
+        "components/subagent",
+        "components/skill_loading",
+        "components/context_compact",
+        "components/memory",
+        "components/task_system",
+        "components/background_tasks",
+        "components/cron_scheduler",
+        "components/agent_teams",
+        "components/mcp_plugin",
     )
 )
-INTEGRATED_COMPONENT = ROOT / "s15_integrated_harness" / "code.py"
+INTEGRATED_COMPONENT = ROOT / "components/integrated_harness" / "code.py"
 
 
 class FakeMessagesApi:
@@ -148,7 +148,7 @@ def test_parent_loop_does_not_append_an_empty_tool_result_turn(
         component.client = types.SimpleNamespace(messages=api)
         messages = [{"role": "user", "content": "hello"}]
 
-        if component_path.parent.name == "s08_context_compact":
+        if component_path.parent.name == "components/context_compact":
             component.agent_loop(messages, "hello")
         else:
             component.agent_loop(messages)
@@ -181,7 +181,7 @@ def test_parent_loop_executes_a_real_tool_call_even_if_stop_reason_disagrees(
         component.client = types.SimpleNamespace(messages=api)
         messages = [{"role": "user", "content": "hello"}]
 
-        if component_path.parent.name == "s08_context_compact":
+        if component_path.parent.name == "components/context_compact":
             component.agent_loop(messages, "hello")
         else:
             component.agent_loop(messages)
@@ -198,7 +198,7 @@ def test_parent_loop_executes_a_real_tool_call_even_if_stop_reason_disagrees(
 
 def test_subagent_stops_without_an_empty_tool_result_turn():
     with tempfile.TemporaryDirectory() as tmp:
-        component = load_component(Path(tmp), ROOT / "s06_subagent" / "code.py")
+        component = load_component(Path(tmp), ROOT / "components/subagent" / "code.py")
         disable_component_side_effects(component)
         api = FakeMessagesApi([empty_tool_use_response()])
         component.client = types.SimpleNamespace(messages=api)
@@ -209,7 +209,7 @@ def test_subagent_stops_without_an_empty_tool_result_turn():
 
 def test_subagent_still_executes_a_real_tool_call_with_text_present():
     with tempfile.TemporaryDirectory() as tmp:
-        component = load_component(Path(tmp), ROOT / "s06_subagent" / "code.py")
+        component = load_component(Path(tmp), ROOT / "components/subagent" / "code.py")
         disable_component_side_effects(component)
         tool_call = types.SimpleNamespace(
             type="tool_use",
@@ -236,7 +236,7 @@ def test_subagent_still_executes_a_real_tool_call_with_text_present():
 
 def test_s13_teammate_does_not_continue_with_an_empty_tool_result_turn():
     with tempfile.TemporaryDirectory() as tmp:
-        component = load_component(Path(tmp), ROOT / "s13_agent_teams" / "code.py")
+        component = load_component(Path(tmp), ROOT / "components/agent_teams" / "code.py")
         api = FakeMessagesApi([empty_tool_use_response()])
         component.client = types.SimpleNamespace(messages=api)
         runtime = component.TeammateRuntime(
@@ -253,7 +253,7 @@ def test_s13_teammate_does_not_continue_with_an_empty_tool_result_turn():
 
 def test_s13_teammate_executes_a_real_tool_call_when_stop_reason_disagrees():
     with tempfile.TemporaryDirectory() as tmp:
-        component = load_component(Path(tmp), ROOT / "s13_agent_teams" / "code.py")
+        component = load_component(Path(tmp), ROOT / "components/agent_teams" / "code.py")
         api = FakeMessagesApi([
             types.SimpleNamespace(
                 stop_reason="end_turn",
