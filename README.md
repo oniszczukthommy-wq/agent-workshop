@@ -27,17 +27,17 @@
 
 ## 版本与下载
 
-> **上课的同学请下载教学版**（下表第一行的链接），不要下载本页的网页版；课堂流程、结课检查表都写在教学版里。
+> **想跟着一步步看代码请下载命令行版**（下表第一行）；想在网页上直接操作，用网页版。
 
 <table>
 <tr><th align="left" width="16%"><img src="docs/images/spacer.png" width="2000" height="1" align="left" alt="">名称</th><th align="left" width="40%">是什么</th><th align="left" width="22%">适合</th><th align="left" width="22%">下载</th></tr>
-<tr><td><b>教学版</b></td><td>没有网页界面：项目文件夹、Python 引擎和命令行。用 AI 编程工具打开文件夹，让它全局阅读项目，再按引导一步步带你做到骨架验收</td><td>课堂上跟着老师学，看清项目里有什么、每一步怎么跑起来</td><td><a href="https://github.com/oniszczukthommy-wq/agent-workshop/releases/tag/teaching">下载</a> · <a href="https://github.com/oniszczukthommy-wq/agent-workshop/tree/v1-maint">浏览源码</a></td></tr>
-<tr><td><b>网页版</b>（本页）</td><td>在教学版的基础上加了本地网页界面：对话式新建产品、回答问题、试玩、导出交接包、检查外部项目。安装包里同时带着下面的桌面版</td><td>想直接用的普通用户：下载后双击启动，在网页上操作</td><td><a href="https://github.com/oniszczukthommy-wq/agent-workshop/releases/latest">下载</a></td></tr>
+<tr><td><b>命令行版</b></td><td>没有网页界面：项目文件夹、Python 引擎和命令行。用 AI 编程工具打开文件夹，让它全局阅读项目，再按引导一步步带你做到骨架验收</td><td>想看清项目里有什么、每一步怎么跑起来</td><td><a href="https://github.com/oniszczukthommy-wq/agent-workshop/releases/tag/teaching">下载</a> · <a href="https://github.com/oniszczukthommy-wq/agent-workshop/tree/v1-maint">浏览源码</a></td></tr>
+<tr><td><b>网页版</b>（本页）</td><td>在命令行版的基础上加了本地网页界面：对话式新建产品、回答问题、试玩、导出交接包、检查外部项目。安装包里同时带着下面的桌面版</td><td>想直接用的普通用户：下载后双击启动，在网页上操作</td><td><a href="https://github.com/oniszczukthommy-wq/agent-workshop/releases/latest">下载</a></td></tr>
 <tr><td><b>AI 技能版</b></td><td>一个叫 agent-prd 的技能：装进你自己的 AI 工具，对话追问后写出 <code>PRD.md</code> 和 <code>方案.md</code>。不用下载项目、不用 Python、不用另配 API Key</td><td>已经在用 AI 工具的人，想最快拿到需求文档和技术方案</td><td><a href="https://github.com/oniszczukthommy-wq/agent-workshop/releases/tag/agent-prd">下载</a> · <a href="plugins/agent-workshop/skills/agent-prd/README.md">各工具装法</a></td></tr>
 <tr><td><b>桌面版</b>（Mac，预览）</td><td>网页版界面的 macOS 原生应用，就在网页版的安装包里（<code>Agent 工坊.app</code>）：用同一个引擎，功能、界面和网页版一致，对话两边互通；Apple 芯片和 Intel 的 Mac 都能用</td><td>不想开浏览器、喜欢原生应用的人</td><td><a href="https://github.com/oniszczukthommy-wq/agent-workshop/releases/latest">下载</a>（和网页版同一个包）</td></tr>
 </table>
 
-教学版、网页版、桌面版都下载到自己电脑上运行，不是网站；AI 技能版装进你正在用的 AI 工具里，不用下载整个项目。教学版由 AI 在终端里运行命令，用法看[教学版的 README](https://github.com/oniszczukthommy-wq/agent-workshop/blob/v1-maint/README.md)「课堂上这样用」；网页版双击 `启动界面.command`，桌面版双击同一个文件夹里的 `Agent 工坊.app`，第一次双击如果被 macOS 拦下，看[常见问题](#常见问题)。
+三个版本都下载到自己电脑上运行，不是网站；AI 技能版装进你正在用的 AI 工具里，不用下载整个项目。命令行版由 AI 在终端里运行命令，用法见[命令行版说明](https://github.com/oniszczukthommy-wq/agent-workshop/blob/v1-maint/README.md)；网页版双击 `启动界面.command`，桌面版双击同一个文件夹里的 `Agent 工坊.app`，第一次双击如果被 macOS 拦下，看[常见问题](#常见问题)。
 
 ## 它能帮你做什么
 
